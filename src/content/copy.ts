@@ -38,7 +38,7 @@ const es = {
     sub: 'Senior Full Stack Developer y Technical Lead. Construyo productos web completos, de la interfaz a la nube, con IA donde aporta.',
     primary: 'Escríbeme',
     secondary: 'Ver proyectos',
-    note: '5 años en remoto para Canadá y USA',
+    note: '5 años en remoto, con clientes de USA, Canadá y Alemania',
     avatarAlt: 'Avatar animado de Kevin Trujillo sonriendo, con camiseta azul y un marcador rojo en la oreja',
   },
   manifesto: {
@@ -46,7 +46,7 @@ const es = {
     marks: ['productos web completos', 'lidero al equipo', 'la factura de la nube'],
     facts: [
       { label: 'Base', value: 'Cali, Colombia' },
-      { label: 'Trabajo', value: 'Remoto para Canadá y USA' },
+      { label: 'Trabajo', value: 'Remoto, con clientes de USA, Canadá y Alemania' },
       { label: 'Formación', value: 'Ingeniería de Sistemas, Universidad del Valle' },
       { label: 'Idiomas', value: 'Español nativo, inglés B2' },
     ],
@@ -162,7 +162,10 @@ const es = {
     verify: 'Verificar',
     validUntil: 'vigente hasta',
     courses: 'También completé',
-    diploma: 'Diplomado IA para todos',
+    diploma: 'Diplomado en IA',
+    diplomaProgram: 'IA para todos',
+    studying: 'estudiando para ella',
+    expected: 'la espero en',
   },
   projects: {
     title: 'Proyectos',
@@ -233,7 +236,7 @@ const en: Copy = {
     sub: 'Senior Full Stack Developer and Technical Lead. I build complete web products, from the interface to the cloud, with AI where it helps.',
     primary: 'Email me',
     secondary: 'See projects',
-    note: '5 years remote for Canada and the USA',
+    note: '5 years remote, with clients in the USA, Canada and Germany',
     avatarAlt: 'Animated avatar of Kevin Trujillo smiling, in a blue t shirt with a red marker behind his ear',
   },
   manifesto: {
@@ -241,7 +244,7 @@ const en: Copy = {
     marks: ['complete web products', 'lead the team', 'the cloud bill'],
     facts: [
       { label: 'Based in', value: 'Cali, Colombia' },
-      { label: 'Work', value: 'Remote for Canada and the USA' },
+      { label: 'Work', value: 'Remote, with clients in the USA, Canada and Germany' },
       { label: 'Education', value: 'Systems Engineering, Universidad del Valle' },
       { label: 'Languages', value: 'Native Spanish, B2 English' },
     ],
@@ -357,7 +360,10 @@ const en: Copy = {
     verify: 'Verify',
     validUntil: 'valid until',
     courses: 'I also completed',
-    diploma: 'AI for Everyone diploma',
+    diploma: 'AI diploma',
+    diplomaProgram: 'IA para todos',
+    studying: 'studying for it',
+    expected: 'expected in',
   },
   projects: {
     title: 'Projects',

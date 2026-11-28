@@ -34,10 +34,10 @@ export const PROJECTS: Project[] = [
       en: 'The platform the START foundation uses to support its scholarship holders in Germany: scholarships, events, programmes, community and chat. I redesigned the experience around One Feed, a home that brings together what happens in the community, the news, upcoming events and what each student still has to do.',
     },
     role: {
-      es: 'Technical Lead. El rediseño lo hice completo: las pantallas, el frontend en React y los cambios en la API de Laravel.',
-      en: 'Technical Lead. I did the whole redesign: the screens, the React frontend and the changes to the Laravel API.',
+      es: 'Technical Lead, y también hablo directamente con el cliente. El rediseño lo hice completo: las pantallas, el frontend en React y los cambios en la API de Laravel.',
+      en: 'Technical Lead, and I also talk with the client directly. I did the whole redesign: the screens, the React frontend and the changes to the Laravel API.',
     },
-    stack: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Vite', 'Laravel', 'Pusher'],
+    stack: ['React', 'Laravel', 'AWS', 'Netlify', 'Pusher'],
     shots: [
       { es: 'One Feed: notas de la comunidad, próximo pago y próximos eventos', en: 'One Feed: community notes, next payout and upcoming events' },
       { es: 'Noticias con filtros de eventos y novedades', en: 'News with filters for events and updates' },
@@ -62,10 +62,10 @@ export const PROJECTS: Project[] = [
       en: 'A classifier that reads Colombian political news and spreads its framing across eight ideological classes in four tensions. The web app shows real stories from Colombian outlets with their class, the probability distribution and a 3D heatmap, and classifies any text you paste.',
     },
     role: {
-      es: 'Armé el corpus de noticias, afiné un modelo BETO (macro-F1 de 0.75) y construí la API y la web.',
-      en: 'I built the news corpus, fine-tuned a BETO model (macro-F1 0.75) and built the API and the web app.',
+      es: 'Todo: armé el corpus de noticias, comparé modelos como BETO, MrBERT, XLM-RoBERTa y mDeBERTa, afiné BETO (macro-F1 de 0.75) y construí la API y la web.',
+      en: 'All of it: I built the news corpus, compared models such as BETO, MrBERT, XLM-RoBERTa and mDeBERTa, fine-tuned BETO (macro-F1 0.75) and built the API and the web app.',
     },
-    stack: ['Python', 'PyTorch', 'Transformers', 'FastAPI', 'Next.js', 'Three.js'],
+    stack: ['Python', 'PyTorch', 'Transformers', 'BERT', 'FastAPI', 'Next.js', 'Three.js'],
     shots: [
       { es: 'Portada: el mapa ideológico de la prensa colombiana', en: 'Home: the ideological map of the Colombian press' },
       { es: 'Ocho clases en cuatro tensiones', en: 'Eight classes in four tensions' },
@@ -135,10 +135,10 @@ export const PROJECTS: Project[] = [
       en: "Kushki's store for buying Colombian property certificates online: lookup by registry office and property number, bulk purchase, certificate recovery and payment by PSE or card.",
     },
     role: {
-      es: 'Trabajé en este flujo de compra y en la pasarela de pagos de Kushki, con micro frontends que se resuelven de forma dinámica desde DynamoDB.',
-      en: "I worked on this purchase flow and on Kushki's payment gateway, with micro frontends resolved dynamically from DynamoDB.",
+      es: 'Trabajé en este flujo de compra, en microservicios y en la pasarela de pagos de Kushki, con micro frontends que se resuelven de forma dinámica desde DynamoDB.',
+      en: "I worked on this purchase flow, on microservices and on Kushki's payment gateway, with micro frontends resolved dynamically from DynamoDB.",
     },
-    stack: ['React', 'Micro frontends', 'Node.js', 'DynamoDB', 'AWS'],
+    stack: ['React', 'Micro frontends', 'Microservices', 'Node.js', 'DynamoDB', 'AWS'],
     shots: [
       { es: 'Consulta del certificado de tradición y libertad', en: 'Property certificate lookup' },
       { es: 'Búsqueda de la oficina de registro', en: 'Registry office search' },

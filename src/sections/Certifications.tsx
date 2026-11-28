@@ -4,7 +4,14 @@ import { usePrefs } from '../lib/prefs'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
 import { Rough } from '../lib/rough'
 import { GUTTER_L, ThreadPoint } from '../components/Thread'
-import { CERTS, COURSES, DIPLOMA } from '../data/certifications'
+import { CERTS, COURSES, DIPLOMA, GOALS } from '../data/certifications'
+
+// a pointy-top hexagon, the shape of an AWS badge, drawn as a sketch
+const hexagon = (cx: number, cy: number, r: number): [number, number][] =>
+  Array.from({ length: 7 }, (_, i) => {
+    const a = ((-90 + 60 * i) * Math.PI) / 180
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
+  })
 
 export function Certifications() {
   const { t, lang } = usePrefs()
@@ -45,7 +52,7 @@ export function Certifications() {
 
       <div className="relative">
         <ThreadPoint className={`${GUTTER_L} top-[96%]`} />
-        <ul data-certs className="relative mt-16 grid grid-cols-2 gap-x-5 gap-y-14 sm:grid-cols-3 lg:grid-cols-5">
+        <ul data-certs className="relative mt-16 grid grid-cols-2 gap-x-5 gap-y-14 sm:grid-cols-3 xl:grid-cols-6">
           {CERTS.map((c, i) => (
             <li key={c.id} data-cert className="flex flex-col items-center text-center">
               <div className="relative size-[132px] sm:size-[150px]">
@@ -81,9 +88,36 @@ export function Certifications() {
             </div>
             <div data-text className="mt-6 grid justify-items-center gap-1">
               <h3 className="max-w-[18ch] text-[15px] font-bold leading-snug">{t.certs.diploma}</h3>
-              <p className="hand text-[17px] text-[var(--ink-2)]">{DIPLOMA.issuer}</p>
+              <p className="hand text-[17px] text-[var(--ink-2)]">
+                {t.certs.diplomaProgram}, {DIPLOMA.issuer}
+              </p>
             </div>
           </li>
+          {/* studying for it: a dashed sketch in dry marker, never a badge, so it cannot pass for an earned one */}
+          {GOALS.map((g, k) => (
+            <li key={g.id} data-cert className="flex flex-col items-center text-center">
+              <div className="relative size-[132px] sm:size-[150px]">
+                <svg data-ring aria-hidden="true" viewBox="0 0 170 170" className="marker absolute -inset-[13px] h-[calc(100%+26px)] w-[calc(100%+26px)] overflow-visible text-[var(--ink-3)]">
+                  <Rough shape={{ kind: 'ellipse', x: 85, y: 85, w: 162, h: 158 }} options={{ strokeWidth: 2, roughness: 1.4, seed: 160 + k, disableMultiStroke: true }} dash="10 9" />
+                </svg>
+                <div data-disc aria-hidden="true" className="grid size-full place-items-center rounded-full">
+                  <svg viewBox="0 0 120 120" className="marker col-start-1 row-start-1 size-[72%] overflow-visible text-[var(--ink-3)]">
+                    <Rough shape={{ kind: 'linearPath', points: hexagon(60, 60, 54) }} options={{ strokeWidth: 2, roughness: 1.2, seed: 170 + k }} dash="7 6" />
+                  </svg>
+                  <span className="hand col-start-1 row-start-1 text-[19px] font-bold leading-tight text-[var(--ink-2)]">{g.code}</span>
+                </div>
+              </div>
+              <div data-text className="mt-6 grid justify-items-center gap-1">
+                <h3 className="max-w-[18ch] text-[15px] font-bold leading-snug">{g.name}</h3>
+                <p className="hand text-[17px] text-[var(--ink-2)]">
+                  {g.code}, {t.certs.studying}
+                </p>
+                <p className="text-[13px] font-semibold text-[var(--ink-3)]">
+                  {t.certs.expected} {g.expected}
+                </p>
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
 

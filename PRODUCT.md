@@ -25,7 +25,7 @@ A personal portfolio for Kevin Steven Trujillo Riascos (Kevin Trujillo, handle K
 
 ## Positioning
 
-Senior full stack developer and technical lead with 5 years of experience, from Cali, Colombia, working remotely for companies in Canada and the USA. React, Laravel, Django, serverless on AWS and AI/RAG systems. What only he can claim, all from his CV:
+Senior full stack developer and technical lead with 5 years of experience, from Cali, Colombia, working remotely with clients in the USA, Canada and Germany. React, Laravel, Django, serverless on AWS and AI/RAG systems. What only he can claim, all from his CV:
 
 - Technical lead on the Start Campus project (React and Laravel), owning architecture of new epics and the DevOps pipelines (Laravel Forge with Nginx, Netlify).
 - Helped cut the Start Campus AWS costs by about 50%: removed unneeded instances, moved cold storage to S3 Glacier, added VPC endpoints for S3 and DynamoDB to avoid NAT Gateway data charges, set CloudWatch Logs retention, covered EC2 and Lambda with Savings Plans.

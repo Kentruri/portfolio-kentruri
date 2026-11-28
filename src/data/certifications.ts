@@ -50,6 +50,14 @@ export const CERTS: Cert[] = [
   },
 ]
 
+// Certifications Kevin is studying for. Not earned yet: they render as a dashed sketch,
+// with no badge, no verify link and no validity, so nobody can mistake them for earned ones.
+export type Goal = { id: string; name: string; code: string; expected: string }
+
+export const GOALS: Goal[] = [
+  { id: 'sap', name: 'AWS Certified Solutions Architect Professional', code: 'SAP-C02', expected: '2027' },
+]
+
 // The diploma has no public link; it renders as a hand written plate.
 export const DIPLOMA = { issuer: 'Universidad del Valle' }
 
