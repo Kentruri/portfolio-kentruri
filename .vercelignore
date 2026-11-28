@@ -1,0 +1,10 @@
+# Only what the build needs goes up. Leading slashes anchor each rule to the project
+# root: a bare "avatar" would also drop public/avatar, the layers the page loads.
+/.impeccable
+/fotos
+/avatar
+/projects-media
+/.claude
+/dist
+public/**/*.webp.json
+public/**/*.jpg.json

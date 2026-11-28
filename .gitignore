@@ -1,0 +1,22 @@
+node_modules
+dist
+.DS_Store
+.vercel
+*.local
+.impeccable/live
+
+# kept out of the public repository: personal photos, avatar experiments, and the
+# recording scripts and notes that name clients' test environments
+/fotos/
+/avatar/propuestas/
+/.claude/
+/projects-media/notes/
+/projects-media/agents/
+/projects-media/start-campus.cjs
+/projects-media/kushki.cjs
+# design review captures, rejected mocks and the first avatar experiments
+/.impeccable/review/
+/.impeccable/mocks/
+/avatar/kevin-avatar*.png
+/avatar/rig-landmarks.json
+/.impeccable/questions/

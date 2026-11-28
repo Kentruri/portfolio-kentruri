@@ -1,0 +1,8 @@
+{
+  "name": "projects-media",
+  "private": true,
+  "description": "Recording tools for the portfolio's project videos and stills (see README.md)",
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

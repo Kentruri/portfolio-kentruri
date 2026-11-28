@@ -1,0 +1,486 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/kalam/latin-400.css";
+@import "@fontsource/kalam/latin-700.css";
+
+/* Theme switch is class based: .dark on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/*
+  Two boards, one world.
+  Light: a whiteboard in a daylit office, black, blue, red and green markers.
+  Dark: a glass lightboard at night, the same markers glowing.
+*/
+:root {
+  --board: #f3f4f1;
+  --board-2: #e8eae5;
+  --ink: #1c1c1c;
+  --ink-2: #474a48;
+  --ink-3: #6b6e6c;
+  --ink-ghost: rgba(28, 28, 28, 0.05);
+  --blue: #1f4fb8;
+  --blue-ink: #ffffff;
+  --red: #c3322a;
+  --green: #23714a;
+  --highlight: rgba(253, 222, 84, 0.72);
+  --paper: #ffffff;
+  --paper-ink: #1c1c1c;
+  --note-yellow: #fde98b;
+  --note-mint: #c9efd7;
+  --note-pink: #f8d3dc;
+  --note-blue: #d7e3fb;
+  --tape: rgba(232, 222, 190, 0.78);
+  --shadow-rgb: 40, 38, 30;
+  --glow: none;
+  --sheen: rgba(255, 255, 255, 0.7);
+  color-scheme: light;
+}
+
+.dark {
+  --board: #0f1316;
+  --board-2: #151a1e;
+  --ink: #eceeea;
+  --ink-2: #b6bbb8;
+  --ink-3: #8f9592;
+  --ink-ghost: rgba(236, 238, 234, 0.035);
+  --blue: #6cb4ff;
+  --blue-ink: #0b1116;
+  --red: #ff6b5e;
+  --green: #5be39a;
+  --highlight: rgba(255, 226, 92, 0.3);
+  --paper: #ecebe6;
+  --paper-ink: #1c1c1c;
+  --note-yellow: #e9d36f;
+  --note-mint: #a9dcbc;
+  --note-pink: #e4b3c0;
+  --note-blue: #b5c8ee;
+  --tape: rgba(210, 200, 170, 0.55);
+  --shadow-rgb: 0, 0, 0;
+  --glow: drop-shadow(0 0 5px color-mix(in srgb, currentColor 55%, transparent));
+  --sheen: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
+}
+
+/* the hero avatar dissolves into the board at the waist */
+.avatar-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+
+@layer base {
+  html {
+    background: var(--board);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--board);
+    overflow-x: clip;
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+  ::selection {
+    background: var(--highlight);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  html {
+    scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+  input,
+  textarea {
+    caret-color: var(--red);
+  }
+}
+
+@layer components {
+  /* Board surface: soft sheen plus faint erased marks, fixed so it never repaints on scroll. */
+  .board-sheen {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(
+      115deg,
+      var(--sheen) 0%,
+      transparent 32%,
+      transparent 64%,
+      color-mix(in srgb, var(--sheen) 80%, transparent) 100%
+    );
+  }
+
+  /* Eraser streaks: the old writing survives in uneven bands. */
+  .ghost-marks {
+    -webkit-mask-image: repeating-linear-gradient(97deg, #000 0 20px, rgba(0, 0, 0, 0.28) 20px 31px, rgba(0, 0, 0, 0.75) 31px 52px);
+    mask-image: repeating-linear-gradient(97deg, #000 0 20px, rgba(0, 0, 0, 0.28) 20px 31px, rgba(0, 0, 0, 0.75) 31px 52px);
+  }
+
+  /* Highlighter: painted per line fragment, so a phrase that wraps keeps a band on every line. */
+  .hl {
+    --hl-w: 100%;
+    background-color: transparent;
+    background-image: linear-gradient(var(--highlight), var(--highlight));
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    background-size: var(--hl-w) 56%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border-radius: 3px;
+    padding: 0 0.06em;
+    color: inherit;
+  }
+  .dark .hl {
+    background-image: linear-gradient(rgba(255, 228, 96, 0.95), rgba(255, 228, 96, 0.95));
+    background-size: var(--hl-w) 11%;
+    background-position: 0 96%;
+    color: #fff5c4;
+    text-shadow: 0 0 24px rgba(255, 220, 90, 0.42);
+  }
+
+  /* Experience pan: the last sheet ends inside the right gutter; from lg all three fit in one view. */
+  .exp-track {
+    gap: 4vw;
+    padding-left: 45vw;
+    padding-right: 20px;
+  }
+  .exp-card {
+    width: min(84vw, 500px);
+  }
+  @media (min-width: 640px) {
+    .exp-track {
+      padding-right: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .exp-track {
+      padding-right: max(32px, calc((100vw - 1200px) / 2 + 32px));
+    }
+    .exp-card {
+      width: min(340px, calc((100vw - 64px - 8vw) / 3));
+    }
+  }
+
+  /* Architecture box sub labels: never below 12px; dropped on very narrow boards. */
+  .arch-sub {
+    font-size: clamp(12px, 2.1cqw, 16px);
+  }
+  @container (max-width: 520px) {
+    .arch-sub {
+      display: none;
+    }
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+  }
+
+  .marker {
+    filter: var(--glow);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.75rem 1.125rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out-strong),
+      background-color 220ms ease,
+      box-shadow 220ms ease,
+      color 220ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--blue-ink);
+    box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--blue) 80%, transparent);
+  }
+  .btn-ghost {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--blue) 88%, var(--ink));
+    }
+    .btn-ghost:hover {
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+      background: color-mix(in srgb, var(--ink) 5%, transparent);
+    }
+  }
+
+  .note {
+    color: var(--paper-ink);
+    box-shadow:
+      0 1px 1px rgba(var(--shadow-rgb), 0.06),
+      0 18px 26px -20px rgba(var(--shadow-rgb), 0.55);
+  }
+
+  .paper {
+    background: var(--paper);
+    color: var(--paper-ink);
+    box-shadow:
+      0 1px 2px rgba(var(--shadow-rgb), 0.08),
+      0 28px 50px -30px rgba(var(--shadow-rgb), 0.5);
+  }
+
+  .tape {
+    position: absolute;
+    background: var(--tape);
+    box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.06);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 10%, transparent);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--ink);
+    color: var(--board);
+    font-weight: 600;
+    transition: top 200ms var(--ease-out-strong);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* SplitText masks each letter of the big titles at its line box, which the tight
+     leading makes shorter than the letters: descenders (j, g, ¿) and side overhangs
+     were cut. The padding grows the clip box; the negative margin keeps the layout. */
+  .ch-mask {
+    padding: 0.12em 0.1em 0.26em;
+    margin: -0.12em -0.1em -0.26em;
+  }
+
+  /* anything pressable answers the press */
+  .press {
+    transition: transform 160ms var(--ease-out-strong), background-color 160ms ease;
+  }
+  .press:active {
+    transform: scale(0.96);
+  }
+
+  /* project stills pinned under each screen */
+  .thumb {
+    box-shadow:
+      0 1px 2px rgba(var(--shadow-rgb), 0.1),
+      0 12px 22px -14px rgba(var(--shadow-rgb), 0.5);
+  }
+  .thumb:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  /* the full screen viewer for project stills */
+  .viewer[open] {
+    animation: viewer-in 220ms var(--ease-out-strong);
+  }
+  .viewer::backdrop {
+    background: rgba(10, 12, 14, 0.86);
+    backdrop-filter: blur(4px);
+    animation: viewer-fade 220ms ease-out;
+  }
+  .viewer-img {
+    animation: viewer-img 240ms var(--ease-out-strong);
+  }
+  .viewer-btn {
+    position: absolute;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+  }
+  .viewer-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .viewer-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* projects: a ring of screens taped around a cylinder, turned one at a time */
+  .ring-stage {
+    --face-w: clamp(236px, 62vw, 560px);
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .ring-stage:active {
+    cursor: grabbing;
+  }
+  .ring-stage:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 8px;
+  }
+  .ring-view {
+    position: relative;
+    height: calc(var(--face-w) * 0.625 + 44px);
+    perspective: 1700px;
+    perspective-origin: 50% 45%;
+  }
+  .ring {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .ring-face {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: var(--face-w);
+    margin-left: calc(var(--face-w) / -2);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  /* screens turned away from the front sink back into the board */
+  .ring-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 2px;
+    background: var(--board);
+    opacity: var(--shade, 0);
+  }
+  .ring-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+  .ring-btn:focus-visible,
+  .ring-stage button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ring-btn:hover {
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+      background: color-mix(in srgb, var(--ink) 5%, transparent);
+    }
+  }
+  /* the front project's story arrives as the ring settles */
+  .details-in {
+    animation: details-in 420ms var(--ease-out-strong) both;
+  }
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .details-in {
+    animation: none;
+  }
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes viewer-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes viewer-img {
+  from {
+    opacity: 0.4;
+    transform: scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open],
+  .viewer::backdrop,
+  .viewer-img {
+    animation: none;
+  }
+  .press:active {
+    transform: none;
+  }
+}
+
+/* The glass lightboard: an LED rail lights the glass from its top edge and fades across it. */
+.dark .board-sheen {
+  background:
+    linear-gradient(180deg, rgba(150, 205, 255, 0.12) 0px, rgba(150, 205, 255, 0.05) 120px, rgba(150, 205, 255, 0.015) 380px, rgba(150, 205, 255, 0) 620px),
+    linear-gradient(112deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.025) 100%);
+  box-shadow: inset 0 1px 0 rgba(175, 218, 255, 0.4), inset 0 0 120px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

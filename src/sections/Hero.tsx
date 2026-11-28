@@ -1,0 +1,112 @@
+import { useRef } from 'react'
+import { usePrefs } from '../lib/prefs'
+import { gsap, MOTION_OK, SplitText, useGSAP } from '../lib/gsap'
+import { Rough } from '../lib/rough'
+import { GUTTER_R, ThreadPoint } from '../components/Thread'
+import { HeroAvatar } from '../components/HeroAvatar'
+import { GhostMarks } from '../components/GhostMarks'
+import { scrollToId } from '../lib/smooth'
+
+/*
+  The hero: Kevin's name printed huge on the board and his toon self standing in
+  front of it, in the middle, waving. When the visitor scrolls, the two lines of
+  the name slide apart and his robot steps out to ride the red line.
+*/
+export function Hero() {
+  const { t, lang } = usePrefs()
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(MOTION_OK, () => {
+        const q = gsap.utils.selector(root)
+        // the masks get room for descenders (.ch-mask in styles.css), so the j is never cut
+        const split = SplitText.create(q('[data-name]'), { type: 'chars', mask: 'chars', charsClass: 'ch' })
+        const tl = gsap.timeline({ delay: 0.1 })
+        tl.from(split.chars, { yPercent: 135, duration: 1.05, stagger: 0.03, ease: 'expo.out' }, 0)
+          .from(q('[data-avatar]'), { y: 90, opacity: 0, duration: 1.25, ease: 'expo.out' }, 0.3)
+          .from(q('[data-underline] path'), { drawSVG: '0%', duration: 0.9, ease: 'power2.inOut' }, 0.75)
+          .from(q('[data-sub]'), { y: 18, opacity: 0, filter: 'blur(8px)', duration: 0.9, ease: 'expo.out' }, 0.9)
+          .from(q('[data-cta] > *'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' }, 1.0)
+          .from(q('[data-note]'), { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power2.inOut' }, 1.6)
+          .from(q('[data-note-arrow] path'), { drawSVG: '0%', duration: 0.7, ease: 'power2.inOut' }, 1.95)
+
+        // leaving the hero: the name splits, the avatar rises a little and the side copy lifts away
+        const out = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 } })
+        out.to(q('[data-line="1"]'), { xPercent: -16, ease: 'none' }, 0)
+          .to(q('[data-line="2"]'), { xPercent: 16, ease: 'none' }, 0)
+          .to(q('[data-avatar]'), { y: -70, ease: 'none' }, 0)
+          .to(q('[data-side]'), { y: -70, opacity: 0, ease: 'none' }, 0)
+          .to(q('[data-ghost]'), { y: 90, ease: 'none' }, 0)
+        return () => split.revert()
+      })
+    },
+    { scope: root, dependencies: [lang], revertOnUpdate: true },
+  )
+
+  const sub = (
+    <p data-sub className="max-w-[30ch] text-lg leading-relaxed text-[var(--ink-2)] sm:text-xl lg:text-lg xl:text-xl">
+      {t.hero.sub}
+    </p>
+  )
+  const cta = (
+    <div data-cta className="flex flex-wrap gap-3">
+      <a href="#contacto" className="btn btn-primary" onClick={(e) => { e.preventDefault(); scrollToId('contacto') }}>{t.hero.primary}</a>
+      <a href="#proyectos" className="btn btn-ghost" onClick={(e) => { e.preventDefault(); scrollToId('proyectos') }}>{t.hero.secondary}</a>
+    </div>
+  )
+
+  return (
+    <section id="inicio" ref={root} tabIndex={-1} className="relative z-[2] overflow-x-clip outline-none">
+      {/* clipped sideways only: while he changes into mini Kevin the big avatar may reach past the bottom */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <GhostMarks seed={11} className="opacity-100" data-ghost />
+      </div>
+      <div className="relative mx-auto flex min-h-[100dvh] max-w-[1280px] flex-col items-center px-5 pt-24 sm:px-8 lg:pt-[12vh]">
+        <h1 className="relative z-[1] text-center font-extrabold tracking-[-0.055em] text-[var(--ink)]">
+          <span data-name data-line="1" className="block text-[clamp(4rem,14.2vw,12.5rem)] leading-[0.84]">Kevin</span>
+          <span data-name data-line="2" className="relative block text-[clamp(4rem,14.2vw,12.5rem)] leading-[0.84]">
+            Trujillo
+          </span>
+          <span className="pointer-events-none absolute -bottom-[0.32em] left-[6%] right-[2%] block h-[0.5em] text-[clamp(4rem,14.2vw,12.5rem)]">
+            <svg data-underline aria-hidden="true" viewBox="0 0 460 26" preserveAspectRatio="none" className="marker absolute left-0 top-0 h-[0.16em] w-full overflow-visible text-[var(--red)]">
+              <Rough shape={{ kind: 'curve', points: [[2, 14], [120, 22], [260, 8], [456, 15]] }} options={{ strokeWidth: 3.4, roughness: 1.1, seed: 21 }} />
+            </svg>
+            <ThreadPoint className="right-0 top-[0.08em]" />
+          </span>
+        </h1>
+
+        <div data-avatar className="relative z-[2] -mt-[clamp(4.6rem,12.5vw,10.5rem)] w-[min(86vw,460px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px)] lg:-translate-x-1/2">
+          <div data-avatar-inner className="avatar-fade will-change-transform">
+            <HeroAvatar label={t.hero.avatarAlt} />
+          </div>
+          <div data-side className="pointer-events-none absolute left-[94%] top-[54%] hidden w-[200px] items-start gap-1 xl:flex">
+            <svg data-note-arrow aria-hidden="true" viewBox="0 0 60 60" className="marker mt-4 h-11 w-11 shrink-0 -scale-x-100 overflow-visible text-[var(--green)]">
+              <Rough shape={{ kind: 'curve', points: [[12, 56], [18, 30], [42, 10]] }} options={{ strokeWidth: 2.2, roughness: 1, seed: 5 }} />
+              <Rough shape={{ kind: 'linearPath', points: [[28, 8], [43, 9], [39, 24]] }} options={{ strokeWidth: 2.2, roughness: 0.8, seed: 6 }} />
+            </svg>
+            <p data-note className="hand marker -rotate-3 text-[19px] font-bold leading-tight text-[var(--green)]">{t.hero.note}</p>
+          </div>
+        </div>
+
+        {/* phones and tablets: the copy sits under the avatar */}
+        <div className="relative z-[3] -mt-6 flex w-full flex-col items-center gap-7 pb-20 text-center lg:hidden">
+          {sub}
+          {cta}
+        </div>
+        {/* desktop: the copy flanks the avatar at its waist */}
+        <div data-side className="absolute bottom-[12vh] left-8 z-[3] hidden lg:block">{sub}</div>
+        <div data-side className="absolute bottom-[12vh] right-8 z-[3] hidden lg:block">{cta}</div>
+
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <ThreadPoint className={`${GUTTER_R} top-[58%] hidden lg:block`} />
+          <ThreadPoint className="right-[6%] bottom-[6%] hidden lg:block" />
+          <ThreadPoint className="left-[8%] bottom-[-40px] hidden lg:block" />
+          <ThreadPoint className="right-[10px] top-[52%] lg:hidden" />
+          <ThreadPoint className="right-[10px] bottom-[24px] lg:hidden" />
+        </div>
+      </div>
+    </section>
+  )
+}

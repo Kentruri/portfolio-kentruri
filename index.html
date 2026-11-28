@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kevin Trujillo | Senior Full Stack Developer y Technical Lead</title>
+    <meta name="description" content="Portafolio de Kevin Trujillo, Senior Full Stack Developer y Technical Lead en Cali, Colombia. React, Laravel, Django, AWS serverless e IA." />
+    <meta name="theme-color" content="#f3f4f1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- the hero avatar: pictures made at twice the size for big dense screens (HI_MEDIA in src/lib/puppet.ts) -->
+    <link rel="preload" as="image" href="/avatar/hero-head-c@2x.webp" fetchpriority="high" media="(min-width: 1024px) and (min-resolution: 1.5dppx), (min-width: 1024px) and (-webkit-min-device-pixel-ratio: 1.5)" />
+    <link rel="preload" as="image" href="/avatar/hero-body@2x.webp" fetchpriority="high" media="(min-width: 1024px) and (min-resolution: 1.5dppx), (min-width: 1024px) and (-webkit-min-device-pixel-ratio: 1.5)" />
+    <link rel="preload" as="image" href="/avatar/hero-head-c.webp" fetchpriority="high" media="(max-width: 1023.98px), (max-resolution: 1.49dppx)" />
+    <link rel="preload" as="image" href="/avatar/hero-body.webp" fetchpriority="high" media="(max-width: 1023.98px), (max-resolution: 1.49dppx)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kevin Trujillo | Senior Full Stack Developer y Technical Lead" />
+    <meta property="og:description" content="React, Laravel, Django, AWS serverless e IA. Technical Lead en remoto desde Cali, Colombia." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Paint the right board before React loads, so there is no flash.
+      try {
+        var s = localStorage.getItem('kt-theme');
+        var d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (d) document.documentElement.classList.add('dark');
+        var l = localStorage.getItem('kt-lang');
+        document.documentElement.lang = l || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!--
+      THESIS: Kevin's portfolio is a working whiteboard where one red event travels his stack; it refuses the dark avatar template with glowing cards.
+      OWN-WORLD: white board #f3f4f1 (dark mode: glass lightboard #0f1316) with black, blue #1f4fb8, red #c3322a and green markers; Archivo for print, Kalam for marker notes; rough.js strokes, sticky notes, tape, round magnets, a polaroid.
+      STORY: the visitor meets Kevin, follows the red dot through React, API, events, Lambda, AI and the AWS bill, sees jobs, stack, certifications and projects, and writes to him.
+      FIRST VIEWPORT: left, "Kevin Trujillo" at 96px with a red marker underline that becomes the thread, one line of role and two buttons (Escríbeme primary); right, a taped polaroid that will hold the Higgsfield avatar, with a green marker note under it.
+      FORM: hand-drawn architecture whiteboard, my top grounded candidate (the pick), seed 61aa2106; signature interaction: the red thread draws itself under the scroll and hands off to pinned scenes.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

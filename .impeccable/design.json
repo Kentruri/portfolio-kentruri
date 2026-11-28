@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T05:45:48.453Z",
+  "title": "Design System: Kevin Trujillo Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Daylight Board",
+        "canonical": "#f3f4f1",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#414240",
+          "#61625f",
+          "#828380",
+          "#a4a5a3",
+          "#c8c9c7",
+          "#eeefec"
+        ]
+      },
+      "board-2": {
+        "role": "neutral",
+        "displayName": "Board Shade",
+        "canonical": "#e8eae5",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#41433f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a1",
+          "#c8cac5",
+          "#edefea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Marker Black",
+        "canonical": "#1c1c1c",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Marker",
+        "canonical": "#474a48",
+        "tonalRamp": [
+          "#090c0a",
+          "#232624",
+          "#404341",
+          "#5f6260",
+          "#808381",
+          "#a2a6a4",
+          "#c6cac8",
+          "#ecefed"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Dry Marker",
+        "canonical": "#6b6e6c",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#404341",
+          "#5f6260",
+          "#808381",
+          "#a3a6a4",
+          "#c7cac8",
+          "#ecefed"
+        ]
+      },
+      "ink-ghost": {
+        "role": "neutral",
+        "displayName": "Ghost Ink",
+        "canonical": "rgba(28, 28, 28, 0.05)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Marker Blue",
+        "canonical": "#1f4fb8",
+        "tonalRamp": [
+          "#00052c",
+          "#001a64",
+          "#07359c",
+          "#2858c2",
+          "#487ce9",
+          "#75a3fe",
+          "#aecafe",
+          "#e7effe"
+        ]
+      },
+      "blue-ink": {
+        "role": "primary",
+        "displayName": "Blue Button Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Event Red",
+        "canonical": "#c3322a",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0102",
+          "#800206",
+          "#b21e1a",
+          "#da493e",
+          "#ff7365",
+          "#feb3a9",
+          "#fee9e6"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Marker Green",
+        "canonical": "#23714a",
+        "tonalRamp": [
+          "#001006",
+          "#002e19",
+          "#02502f",
+          "#24724b",
+          "#49946b",
+          "#6db88d",
+          "#91ddb0",
+          "#c4ffdb"
+        ]
+      },
+      "highlight": {
+        "role": "neutral",
+        "displayName": "Highlighter Yellow",
+        "canonical": "rgba(253, 222, 84, 0.72)",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2d2500",
+          "#4e4100",
+          "#726004",
+          "#988104",
+          "#c0a404",
+          "#e7c838",
+          "#ffefae"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "#1c1c1c",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "note-yellow": {
+        "role": "neutral",
+        "displayName": "Yellow Note",
+        "canonical": "#fde98b",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2500",
+          "#4d4202",
+          "#716103",
+          "#96821b",
+          "#b9a547",
+          "#deca6c",
+          "#fff0a9"
+        ]
+      },
+      "note-mint": {
+        "role": "neutral",
+        "displayName": "Mint Note",
+        "canonical": "#c9efd7",
+        "tonalRamp": [
+          "#000f06",
+          "#0a2c1b",
+          "#294a37",
+          "#486a56",
+          "#698c76",
+          "#8baf99",
+          "#afd4bc",
+          "#d3fae1"
+        ]
+      },
+      "note-pink": {
+        "role": "neutral",
+        "displayName": "Pink Note",
+        "canonical": "#f8d3dc",
+        "tonalRamp": [
+          "#19030a",
+          "#361c23",
+          "#553840",
+          "#77575f",
+          "#997880",
+          "#bd9aa3",
+          "#e2bec7",
+          "#fee8ed"
+        ]
+      },
+      "note-blue": {
+        "role": "neutral",
+        "displayName": "Blue Note",
+        "canonical": "#d7e3fb",
+        "tonalRamp": [
+          "#050a1a",
+          "#1c2536",
+          "#394255",
+          "#576176",
+          "#788398",
+          "#9aa5bc",
+          "#bec9e1",
+          "#e7efff"
+        ]
+      },
+      "tape": {
+        "role": "neutral",
+        "displayName": "Masking Tape",
+        "canonical": "rgba(232, 222, 190, 0.78)",
+        "tonalRamp": [
+          "#100b00",
+          "#2c2409",
+          "#4a4226",
+          "#6a6145",
+          "#8b8265",
+          "#aea586",
+          "#d3c9aa",
+          "#f9eece"
+        ]
+      },
+      "board-dark": {
+        "role": "neutral",
+        "displayName": "Glass Lightboard",
+        "canonical": "#0f1316",
+        "tonalRamp": [
+          "#080c0f",
+          "#212629",
+          "#3e4346",
+          "#5d6266",
+          "#7e8387",
+          "#a0a6aa",
+          "#c4cace",
+          "#e9eff4"
+        ]
+      },
+      "board-2-dark": {
+        "role": "neutral",
+        "displayName": "Board Shade (night)",
+        "canonical": "#151a1e",
+        "tonalRamp": [
+          "#070c0f",
+          "#21262a",
+          "#3d4347",
+          "#5c6267",
+          "#7d8388",
+          "#9fa6ab",
+          "#c3cad0",
+          "#e8f0f5"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Marker Black (night)",
+        "canonical": "#eceeea",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242623",
+          "#41433f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a2",
+          "#c8cac6",
+          "#edefeb"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Faded Marker (night)",
+        "canonical": "#b6bbb8",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3f4341",
+          "#5e6260",
+          "#7f8481",
+          "#a1a6a3",
+          "#c5cac7",
+          "#ebf0ed"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Dry Marker (night)",
+        "canonical": "#8f9592",
+        "tonalRamp": [
+          "#080c0a",
+          "#222624",
+          "#3e4341",
+          "#5d6360",
+          "#7e8481",
+          "#a1a7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "ink-ghost-dark": {
+        "role": "neutral",
+        "displayName": "Ghost Ink (night)",
+        "canonical": "rgba(236, 238, 234, 0.035)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242623",
+          "#41433f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a2",
+          "#c8cac6",
+          "#edefeb"
+        ]
+      },
+      "blue-dark": {
+        "role": "primary",
+        "displayName": "Marker Blue (night)",
+        "canonical": "#6cb4ff",
+        "tonalRamp": [
+          "#000b1d",
+          "#002649",
+          "#014379",
+          "#1663a8",
+          "#3e86cd",
+          "#62aaf4",
+          "#a1cefe",
+          "#e4f0fe"
+        ]
+      },
+      "blue-ink-dark": {
+        "role": "primary",
+        "displayName": "Blue Button Ink (night)",
+        "canonical": "#0b1116",
+        "tonalRamp": [
+          "#060c11",
+          "#1f262b",
+          "#3c4349",
+          "#5b6269",
+          "#7b838a",
+          "#9ea6ad",
+          "#c2cad2",
+          "#e7f0f7"
+        ]
+      },
+      "red-dark": {
+        "role": "secondary",
+        "displayName": "Event Red (night)",
+        "canonical": "#ff6b5e",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0102",
+          "#800207",
+          "#b21e1c",
+          "#da493f",
+          "#ff7366",
+          "#feb3a9",
+          "#fee9e6"
+        ]
+      },
+      "green-dark": {
+        "role": "tertiary",
+        "displayName": "Marker Green (night)",
+        "canonical": "#5be39a",
+        "tonalRamp": [
+          "#000f05",
+          "#012e18",
+          "#01502d",
+          "#067445",
+          "#069b5d",
+          "#30c27b",
+          "#60e79e",
+          "#c5ffda"
+        ]
+      },
+      "highlight-dark": {
+        "role": "neutral",
+        "displayName": "Highlighter Yellow (night)",
+        "canonical": "rgba(255, 226, 92, 0.3)",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2501",
+          "#4e4201",
+          "#726101",
+          "#978208",
+          "#bfa409",
+          "#e5c93e",
+          "#ffefac"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper White (night)",
+        "canonical": "#ecebe6",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#43423e",
+          "#62615d",
+          "#83827e",
+          "#a6a5a0",
+          "#cac9c4",
+          "#f0eee9"
+        ]
+      },
+      "note-yellow-dark": {
+        "role": "neutral",
+        "displayName": "Yellow Note (night)",
+        "canonical": "#e9d36f",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2501",
+          "#4e4202",
+          "#716101",
+          "#978209",
+          "#bba53f",
+          "#dfc965",
+          "#fff0aa"
+        ]
+      },
+      "note-mint-dark": {
+        "role": "neutral",
+        "displayName": "Mint Note (night)",
+        "canonical": "#a9dcbc",
+        "tonalRamp": [
+          "#000f06",
+          "#002e18",
+          "#1d4d33",
+          "#3e6d51",
+          "#5f8f72",
+          "#81b394",
+          "#a4d7b7",
+          "#c9fddc"
+        ]
+      },
+      "note-pink-dark": {
+        "role": "neutral",
+        "displayName": "Pink Note (night)",
+        "canonical": "#e4b3c0",
+        "tonalRamp": [
+          "#1d000a",
+          "#3c1723",
+          "#5c3440",
+          "#7e535f",
+          "#a17480",
+          "#c596a3",
+          "#ebbac7",
+          "#fee8ed"
+        ]
+      },
+      "note-blue-dark": {
+        "role": "neutral",
+        "displayName": "Blue Note (night)",
+        "canonical": "#b5c8ee",
+        "tonalRamp": [
+          "#020923",
+          "#172441",
+          "#324161",
+          "#516182",
+          "#7182a5",
+          "#93a5ca",
+          "#b6c9f0",
+          "#e7efff"
+        ]
+      },
+      "tape-dark": {
+        "role": "neutral",
+        "displayName": "Masking Tape (night)",
+        "canonical": "rgba(210, 200, 170, 0.55)",
+        "tonalRamp": [
+          "#100a00",
+          "#2c240a",
+          "#4a4127",
+          "#6a6146",
+          "#8b8266",
+          "#aea588",
+          "#d3c9ab",
+          "#f9eecf"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name and the closing contact title only, extra bold with tight tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; the manifesto statement runs at this scale in bold."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Company names on job sheets, project names, architecture step titles."
+      },
+      "body-lead": {
+        "displayName": "Body lead",
+        "purpose": "Section leads and the hero line in Faded Marker, 34ch to 48ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Job bullets, stack lists, course names and small print on paper; running text never below 15px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button labels."
+      },
+      "label-sm": {
+        "displayName": "Label small",
+        "purpose": "Tags and the ES/EN switch."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Kalam marker writing: dates, captions, note labels, diagram labels and short margin notes, never more than a phrase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-rest",
+        "value": "0 1px 2px rgba(var(--shadow-rgb), 0.08), 0 28px 50px -30px rgba(var(--shadow-rgb), 0.5)",
+        "purpose": "Job sheets, certification discs."
+      },
+      {
+        "name": "note-rest",
+        "value": "0 1px 1px rgba(var(--shadow-rgb), 0.06), 0 18px 26px -20px rgba(var(--shadow-rgb), 0.55)",
+        "purpose": "Sticky notes."
+      },
+      {
+        "name": "tape",
+        "value": "0 1px 2px rgba(var(--shadow-rgb), 0.06)",
+        "purpose": "Tape strips."
+      },
+      {
+        "name": "magnet",
+        "value": "0 6px 10px -4px rgba(var(--shadow-rgb), 0.55)",
+        "purpose": "Round pins that hold job sheets."
+      },
+      {
+        "name": "nav-float",
+        "value": "0 1px 0 rgba(var(--shadow-rgb), 0.06), 0 14px 34px -22px rgba(var(--shadow-rgb), 0.45)",
+        "purpose": "The floating nav bar, over an 84% board fill and a 24px backdrop blur."
+      },
+      {
+        "name": "blue-pool",
+        "value": "0 10px 22px -14px color-mix(in srgb, var(--blue) 80%, transparent)",
+        "purpose": "Tinted pool under the primary button."
+      },
+      {
+        "name": "ghost-ring",
+        "value": "inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 40%, transparent)",
+        "purpose": "Ghost button outline; full ink on hover."
+      },
+      {
+        "name": "pit-well",
+        "value": "inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 10%, transparent)",
+        "purpose": "The recessed magnet pit."
+      },
+      {
+        "name": "marker-glow",
+        "value": "drop-shadow(0 0 5px color-mix(in srgb, currentColor 55%, transparent))",
+        "purpose": "Night only, as a filter on marker strokes and on marker-colored handwriting written straight on the board; none by day, never on paper."
+      },
+      {
+        "name": "lightboard-rail",
+        "value": "inset 0 1px 0 rgba(175, 218, 255, 0.4), inset 0 0 120px rgba(0, 0, 0, 0.35)",
+        "purpose": "Night only: the LED rail lighting the glass board from its top edge, over a cold top-down gradient."
+      },
+      {
+        "name": "shadow-tint",
+        "value": "--shadow-rgb: 40, 38, 30 (day) / 0, 0, 0 (night)",
+        "purpose": "The single tint every shadow is built from."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-strong",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "UI transitions: button press, skip link, menu icon morph, linked note lift."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97) over 160ms ease-out-strong",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "state-color",
+        "value": "200ms to 220ms ease",
+        "purpose": "Link, icon button and button color, background and shadow changes."
+      },
+      {
+        "name": "theme-swap",
+        "value": "400ms ease on background-color and color",
+        "purpose": "Switching between the whiteboard and the lightboard."
+      },
+      {
+        "name": "ui-default",
+        "value": "GSAP power3.out",
+        "purpose": "Default ease for one-shot tweens."
+      },
+      {
+        "name": "entrance",
+        "value": "expo.out, 0.8s to 1.1s, stagger 0.03s to 0.08s",
+        "purpose": "Hero name rising out of its character mask, hero line and buttons, menu links."
+      },
+      {
+        "name": "settle",
+        "value": "back.out(1.25 to 2)",
+        "purpose": "Objects landing on the board: certification discs, diagram side notes, the toon avatar rising into the hero."
+      },
+      {
+        "name": "draw",
+        "value": "DrawSVG from 0%, power2.inOut, 0.35s to 0.9s",
+        "purpose": "Marker strokes drawing themselves: underlines, arrows, rings, frames."
+      },
+      {
+        "name": "scrub",
+        "value": "ScrollTrigger scrub 0.5 to 0.8, ease none inside the scrub",
+        "purpose": "Scroll-linked scenes; the reader controls the pace."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.11, wheelMultiplier 0.95, on the GSAP ticker",
+        "purpose": "Page scroll; off under reduced motion."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Finished static board: thread drawn complete without its dot, pinned scenes stacked, magnet pit as tags, the avatar standing still, smooth scroll off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "diagram-narrow (container)",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Marker Blue fill reserved for the one contact action; press scales to 0.97.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#contacto\"><svg class=\"ds-icon\" viewBox=\"0 0 256 256\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z\"/></svg>Email me</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.875rem; padding: 0.75rem 1.125rem; border: 0; border-radius: 0.75rem; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-weight: 600; font-size: 0.9375rem; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 220ms ease, box-shadow 220ms ease, color 220ms ease; background: var(--blue, #1f4fb8); color: var(--blue-ink, #ffffff); box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--blue, #1f4fb8) 80%, transparent); } .ds-btn-primary:hover { background: color-mix(in srgb, var(--blue, #1f4fb8) 88%, var(--ink, #1c1c1c)); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2.5px solid var(--blue, #1f4fb8); outline-offset: 3px; } .ds-btn-primary .ds-icon { width: 18px; height: 18px; fill: currentColor; flex: none; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Every secondary action: transparent with an inset ink ring that goes solid on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#cv\"><svg class=\"ds-icon\" viewBox=\"0 0 256 256\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z\"/></svg>Download CV</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.875rem; padding: 0.75rem 1.125rem; border: 0; border-radius: 0.75rem; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-weight: 600; font-size: 0.9375rem; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 220ms ease, box-shadow 220ms ease, color 220ms ease; background: transparent; color: var(--ink, #1c1c1c); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink, #1c1c1c) 40%, transparent); } .ds-btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink, #1c1c1c); background: color-mix(in srgb, var(--ink, #1c1c1c) 5%, transparent); } .ds-btn-ghost:active { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2.5px solid var(--blue, #1f4fb8); outline-offset: 3px; } .ds-btn-ghost .ds-icon { width: 18px; height: 18px; fill: currentColor; flex: none; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Static stack labels: blue text on a 10% blue wash, never interactive.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tag\">Laravel</li><li class=\"ds-tag\">Django</li><li class=\"ds-tag\">Node.js</li><li class=\"ds-tag\">REST</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-tag { display: inline-flex; align-items: center; padding: 0.375rem 0.625rem; border-radius: 0.5rem; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-size: 0.8125rem; font-weight: 600; color: var(--blue, #1f4fb8); background: color-mix(in srgb, var(--blue, #1f4fb8) 10%, transparent); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Floating frosted bar; the current section gets a red marker underline, the CTA is a compact primary.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-nav-name\" href=\"#inicio\">Kevin Trujillo</a><ul class=\"ds-nav-links\"><li><a href=\"#proyectos\" aria-current=\"true\">Projects<svg class=\"ds-nav-underline\" viewBox=\"0 0 100 8\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M2.645663392527029 4.241620672212914 C9.057884252551322 3.9100882382063817, 28.23092365219506 2.4296151078014327, 39.411468389553946 2.490632158683613 C50.59201312691283 2.5516492095657934, 60.069535349610575 4.296194385257239, 69.72893181668036 4.607722977505997 C79.38832828375014 4.9192515697547545, 92.55183741885735 4.60804566270796, 97.36784719197266 4.359803712176159 M1.6937249902497977 6.155604347984865 C8.546640115067486 6.005627755996461, 30.297686783044654 3.724704348835225, 41.50048157743327 3.583024281530455 C52.703276371821886 3.4413442142256847, 59.617989291808136 5.4776382037370155, 68.91049375658147 5.305523944156245 C78.20299822135482 5.133409684575474, 92.4652992561431 2.890593283487236, 97.2555083660733 2.550338724045828\" stroke-width=\"2.2\"/></svg></a></li><li><a href=\"#experiencia\">Experience</a></li><li><a href=\"#stack\">Stack</a></li></ul><button class=\"ds-nav-lang\" type=\"button\" aria-label=\"Leer en español\">ES</button><button class=\"ds-nav-icon\" type=\"button\" aria-label=\"Switch to the dark board\"><svg class=\"ds-icon\" viewBox=\"0 0 256 256\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z\"/></svg></button><a class=\"ds-nav-cta\" href=\"#contacto\">Email me</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 1120px; padding: 8px 8px 8px 20px; border-radius: 1rem; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); background: color-mix(in srgb, var(--board, #f3f4f1) 84%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 1px 0 rgba(var(--shadow-rgb, 40, 38, 30), 0.06), 0 14px 34px -22px rgba(var(--shadow-rgb, 40, 38, 30), 0.45); } .ds-nav-name { margin-right: auto; font-size: 15px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink, #1c1c1c); text-decoration: none; border-radius: 0.5rem; } .ds-nav-links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; } .ds-nav-links a { position: relative; display: block; padding: 8px 12px; border-radius: 0.5rem; font-size: 14px; color: var(--ink-2, #474a48); text-decoration: none; transition: color 200ms ease; } .ds-nav-links a:hover, .ds-nav-links a[aria-current] { color: var(--ink, #1c1c1c); } .ds-nav-underline { position: absolute; left: 12px; bottom: -2px; width: calc(100% - 24px); height: 8px; color: var(--red, #d23a2e); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; overflow: visible; filter: var(--glow, none); } .ds-nav-lang, .ds-nav-icon { display: grid; place-items: center; height: 40px; min-width: 40px; padding: 0 8px; border: 0; border-radius: 0.75rem; background: none; color: var(--ink-2, #474a48); font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.025em; cursor: pointer; transition: color 200ms ease; } .ds-nav-icon .ds-icon { width: 20px; height: 20px; fill: currentColor; } .ds-nav-lang:hover, .ds-nav-icon:hover { color: var(--ink, #1c1c1c); } .ds-nav-cta { display: inline-flex; align-items: center; min-height: 40px; padding: 10px 18px; border-radius: 0.75rem; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none; background: var(--blue, #1f4fb8); color: var(--blue-ink, #ffffff); box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--blue, #1f4fb8) 80%, transparent); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 220ms ease; } .ds-nav-cta:hover { background: color-mix(in srgb, var(--blue, #1f4fb8) 88%, var(--ink, #1c1c1c)); } .ds-nav-cta:active { transform: scale(0.97); } .ds-nav a:focus-visible, .ds-nav button:focus-visible { outline: 2.5px solid var(--blue, #1f4fb8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Job Sheet",
+      "kind": "card",
+      "refersTo": "paper-sheet",
+      "description": "A square paper sheet hung from a round magnet, tilted, with red dash bullets; text stays Paper Ink at night.",
+      "html": "<article class=\"ds-sheet\"><span class=\"ds-sheet-magnet\" aria-hidden=\"true\"></span><h3 class=\"ds-sheet-title\">Retalapp</h3><p class=\"ds-sheet-role\">Software developer</p><p class=\"ds-sheet-place\">Colombia</p><ul class=\"ds-sheet-points\"><li>Librería interna de UI parecida a shadcn, con Lerna y Web Components</li><li>Dashboards interactivos con React, Redux y Redux Thunk</li></ul></article>",
+      "css": ".ds-sheet { position: relative; width: 340px; max-width: 100%; padding: 32px; background: var(--paper, #ffffff); color: var(--paper-ink, #1c1c1c); font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); rotate: -2.2deg; box-shadow: 0 1px 2px rgba(var(--shadow-rgb, 40, 38, 30), 0.08), 0 28px 50px -30px rgba(var(--shadow-rgb, 40, 38, 30), 0.5); } .ds-sheet-magnet { position: absolute; top: -14px; left: 50%; width: 28px; height: 28px; translate: -50% 0; border-radius: 9999px; background: var(--blue, #1f4fb8); box-shadow: 0 6px 10px -4px rgba(var(--shadow-rgb, 40, 38, 30), 0.55); } .ds-sheet-title { margin: 0; font-size: 2.25rem; font-weight: 800; line-height: 1.11; letter-spacing: -0.03em; } .ds-sheet-role { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #3e413f; } .ds-sheet-place { margin: 0; font-family: var(--font-hand, Kalam, \"Segoe Print\", cursive); font-size: 18px; color: #5a5d5b; } .ds-sheet-points { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.625; color: #2a2c2b; } .ds-sheet-points li { position: relative; padding-left: 20px; } .ds-sheet-points li::before { content: \"\"; position: absolute; left: 0; top: 0.62em; width: 10px; height: 3px; border-radius: 9999px; background: var(--red, #d23a2e); }"
+    },
+    {
+      "name": "Sticky Note",
+      "kind": "card",
+      "refersTo": "sticky-note",
+      "description": "Square sticky notes in the yellow, mint, pink, blue rotation; linked notes lift on hover.",
+      "html": "<div class=\"ds-notes\"><div class=\"ds-note\"><span class=\"ds-note-label\">Base</span><span class=\"ds-note-value\">Cali, Colombia</span></div><a class=\"ds-note ds-note-link\" href=\"#curso\"><span><span class=\"ds-note-value\">Claude Code in Action</span><span class=\"ds-note-meta\">Claude Academy, 2026</span></span><svg class=\"ds-icon\" viewBox=\"0 0 256 256\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z\"/></svg></a></div>",
+      "css": ".ds-notes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 8px; } .ds-note { display: block; width: 220px; min-height: 170px; padding: 24px; background: var(--note-yellow, #fde98b); color: var(--paper-ink, #1c1c1c); font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); text-decoration: none; rotate: -3deg; box-shadow: 0 1px 1px rgba(var(--shadow-rgb, 40, 38, 30), 0.06), 0 18px 26px -20px rgba(var(--shadow-rgb, 40, 38, 30), 0.55); } .ds-note-label { display: block; font-family: var(--font-hand, Kalam, \"Segoe Print\", cursive); font-size: 18px; font-weight: 700; opacity: 0.7; } .ds-note-value { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.375; letter-spacing: -0.025em; } .ds-note-link { display: flex; align-items: center; gap: 12px; width: auto; min-height: 0; padding: 12px 16px; background: var(--note-blue, #d7e3fb); rotate: 1.2deg; transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-note-link .ds-note-value { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: 0; } .ds-note-meta { display: block; font-family: var(--font-hand, Kalam, \"Segoe Print\", cursive); font-size: 15px; opacity: 0.75; } .ds-note-link .ds-icon { width: 16px; height: 16px; fill: currentColor; flex: none; } .ds-note-link:hover { transform: translateY(-4px); } .ds-note-link:focus-visible { outline: 2.5px solid var(--blue, #1f4fb8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Toon Avatar",
+      "kind": "custom",
+      "refersTo": "toon-avatar",
+      "description": "Kevin's toon self, centered in front of his name printed huge on two lines; body and arm as layers on springs and the head in real 3D, drawn by the GPU; he waves, breathes, blinks and turns his head toward the cursor.",
+      "html": "<div class=\"ds-toon\"><p class=\"ds-toon-name\">Kevin<br>Trujillo</p><div class=\"ds-toon-figure\" role=\"img\" aria-label=\"Avatar slot\"></div></div>",
+      "css": ".ds-toon { position: relative; width: 420px; height: 300px; margin: 12px; overflow: hidden; } .ds-toon-name { margin: 0; text-align: center; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-size: 92px; font-weight: 800; line-height: 0.84; letter-spacing: -0.055em; color: var(--ink, #1c1c1c); } .ds-toon-figure { position: absolute; left: 50%; bottom: 0; width: 180px; height: 210px; translate: -50% 0; border-radius: 90px 90px 24px 24px; background: linear-gradient(var(--board-2, #e8eae5) 0 52%, var(--ink-3, #6b6e6c) 52%); -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }"
+    },
+    {
+      "name": "Event Thread",
+      "kind": "custom",
+      "refersTo": "thread-dot",
+      "description": "The signature device: the red marker underline under the name becomes the thread, drawn by scroll with the dot riding its tip.",
+      "html": "<div class=\"ds-thread\"><p class=\"ds-thread-name\">Kevin<br>Trujillo</p><svg class=\"ds-thread-svg\" viewBox=\"0 0 460 200\" aria-hidden=\"true\"><g class=\"ds-thread-underline\"><path d=\"M2.3432635681722314 12.659699241777881 C22.260402387131627 14.00896256407164, 77.17160275146304 23.61241587195856, 120.16209986014105 22.86234886880778 C163.15259696881907 22.112281865656996, 204.35055531158977 9.544112418493256, 260.28624622024034 8.159297222873196 C316.2219371288909 6.774482027253136, 423.1305530879591 13.528775538743163, 455.7762453120444 14.553457695087419 M0.8901841766240075 14.880989817467146 C20.762376199803935 15.784407402460587, 76.07096707148571 21.800307686498574, 119.18587895658631 20.93991337771099 C162.3007908416869 20.079519068923407, 203.4548349727096 10.616234331942412, 259.5796554872276 9.71862396474164 C315.70447600174566 8.821013597540869, 423.43180385882476 14.777369329856647, 455.93480204369445 15.554251174506359\" stroke-width=\"3.4\"/></g><path class=\"ds-thread-path\" pathLength=\"1\" d=\"M456 15 C 470 70, 330 96, 250 118 S 110 168, 64 186\"/><g class=\"ds-thread-dot\" transform=\"translate(64 186)\"><circle r=\"10\" opacity=\"0.16\"/><circle r=\"6\"/></g></svg></div>",
+      "css": ".ds-thread { width: 460px; max-width: 100%; color: var(--red, #d23a2e); } .ds-thread-name { margin: 0; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-size: 64px; font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; color: var(--ink, #1c1c1c); } .ds-thread-svg { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; filter: var(--glow, none); } .ds-thread-underline path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } .ds-thread-path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; } .ds-thread-dot circle { fill: currentColor; } @media (prefers-reduced-motion: no-preference) { .ds-thread-path { animation: ds-thread-draw 2.2s cubic-bezier(0.23, 1, 0.32, 1) both; } .ds-thread-dot { animation: ds-thread-dot 2.2s cubic-bezier(0.23, 1, 0.32, 1) both; } } @keyframes ds-thread-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } @keyframes ds-thread-dot { 0%, 70% { opacity: 0; } 100% { opacity: 1; } }"
+    },
+    {
+      "name": "Highlighter",
+      "kind": "custom",
+      "refersTo": "highlight",
+      "description": "Marked phrases get a yellow band on the lower 56% of every line; at night it narrows to a bright stroke under glowing text.",
+      "html": "<p class=\"ds-statement\">For five years I have been building <mark class=\"ds-hl\">complete web products</mark>. I design the architecture, <mark class=\"ds-hl\">lead the team</mark> and make sure it scales without <mark class=\"ds-hl\">the cloud bill</mark> getting out of hand.</p>",
+      "css": ".ds-statement { max-width: 22ch; margin: 0; font-family: var(--font-sans, \"Archivo Variable\", Archivo, ui-sans-serif, system-ui, sans-serif); font-size: 2rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; color: var(--ink, #1c1c1c); } .ds-hl { color: inherit; background-color: transparent; background-image: linear-gradient(var(--highlight, rgba(253, 222, 84, 0.72)), var(--highlight, rgba(253, 222, 84, 0.72))); background-repeat: no-repeat; background-position: 0 90%; background-size: 100% 56%; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 3px; padding: 0 0.06em; }"
+    },
+    {
+      "name": "Pending Slot",
+      "kind": "custom",
+      "refersTo": "paper-sheet",
+      "description": "Content that does not exist yet: a marker-drawn frame around a sketched wireframe and a two-line Kalam label.",
+      "html": "<div class=\"ds-slot\"><svg class=\"ds-slot-frame\" viewBox=\"0 0 400 360\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M5.347975962195349 2.8651085716790106 C80.94230539398482 4.608105992632252, 163.33778995756143 5.844790470456654, 395.3328911063149 4.433430687339716 M3.3197319952296116 3.9255084485717346 C110.81463942268833 6.386809335885328, 216.23503489339413 6.447566709329084, 396.85845604395354 3.5946621603092526 M397.38723231889145 4.117233848673105 C400.4690284923039 109.81577706535037, 398.71764733145943 217.4302963095374, 396.1133405016707 356.13347582516633 M396.55406775388656 3.1156185786653854 C395.22067706993465 103.27140567473947, 395.951402965833 201.00079550104306, 396.3883542564252 355.4296750996546 M396.51993272320306 355.36156461390374 C264.9573376982013 358.84623321006234, 134.94464627686162 358.1921103335703, 5.198238109959325 357.20193576661524 M396.2920035058635 356.2353179351498 C245.52024248937855 355.34795835872825, 96.2782582052032 355.07619404823646, 4.733002469050259 355.41436144508066 M5.944181695616903 357.7654400035394 C1.5008739925764036 228.95906932404907, 3.066548134642139 103.31644997519349, 4.372522447126608 4.810962048489695 M4.611840409513097 356.6669061666961 C3.6660129975954945 231.8743588675315, 2.8496017093824513 108.24264200203388, 3.118644909717717 4.626979063925548\" stroke-width=\"2\"/></svg><div class=\"ds-slot-body\"><svg class=\"ds-slot-sketch\" viewBox=\"0 0 240 120\" aria-hidden=\"true\"><path d=\"M1.2354536287486555 6.582113326340914 C32.533986799046396 4.5937151579372575, 64.80686002671719 5.152861633729189, 153.08317098543048 6.546637714654207 M5.092324418202042 6.791991030797362 C45.583640868961815 6.612325765136629, 87.9685306992382 7.1285771503485735, 152.76995976604522 4.727866768464446 M154.9910477630794 4.066571605950594 C155.13480107136368 32.94238690808415, 156.8463527614653 60.90051498487592, 151.22103974744678 101.20964900329709 M153.31724665798248 4.813427471742034 C152.4368151704341 41.38385572992265, 153.7550663868457 76.74673966132104, 154.621792787686 103.35965439043939 M152.72367360517381 103.64859534576536 C108.06292579807341 105.76918461548163, 67.25752390772104 102.77292795406653, 3.518240021914244 103.76409782245756 M155.23258981145918 103.14278894625605 C103.51886125132441 100.33684189459309, 51.70859376601875 98.92631486793981, 4.251217133179307 101.70223569832743 M2.1423887722194195 100.44842380359769 C3.1461404592812063 81.38018787577748, 3.410727122527361 57.56716511324048, 1.589298176020384 7.012254679948091 M5.079332882538438 102.87757301293314 C3.8365693625718356 64.0140917237848, 4.21657213537991 26.79997528754175, 3.3777274314314125 6.680842625722289\" stroke-width=\"1.8\"/><path d=\"M172.0371418967843 19.27649967521429 C185.97714207842947 25.05354849166423, 197.20454612970354 24.30598765677959, 235.1728457942605 22.43933474868536 M174.4110065333545 20.896371556073426 C191.99118804335592 22.040946964643894, 210.88844642713667 22.981781749151647, 235.04471975490452 22.86728899553418\" stroke-width=\"1.8\"/><path d=\"M176.03731072358786 47.42593831010163 C186.3198302038014 46.85490090245679, 195.20105993486942 47.656669336504486, 226.8618132751435 44.18860445208848 M174.90287474486976 46.666809608601035 C189.34255791138858 46.231738089985406, 205.88166830111294 46.375031214422734, 225.63219575379043 46.521231218241155\" stroke-width=\"1.8\"/><path d=\"M174.43747955039143 69.97537694498897 C180.66043237671255 70.31995511414111, 192.39340183511376 72.67105281712115, 216.5507807560265 71.5378741554916 M175.39474295638502 69.63724766112864 C188.38664996139704 68.97979733273387, 201.46033453904093 68.32554879710078, 214.21967175267636 70.17517344094813\" stroke-width=\"1.8\"/></svg><p class=\"ds-slot-label\">Project 1<span>coming soon</span></p></div></div>",
+      "css": ".ds-slot { position: relative; width: 320px; min-height: 300px; margin: 12px; color: var(--ink-3, #6b6e6c); rotate: -1.2deg; } .ds-slot-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ds-slot svg path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } .ds-slot-body { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; padding: 28px; box-sizing: border-box; } .ds-slot-sketch { width: 192px; height: 96px; overflow: visible; opacity: 0.7; } .ds-slot-label { margin: 0; font-family: var(--font-hand, Kalam, \"Segoe Print\", cursive); font-size: 26px; line-height: 1.25; color: var(--ink-2, #474a48); } .ds-slot-label span { display: block; font-size: 20px; color: var(--ink-3, #6b6e6c); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Whiteboard",
+    "overview": "The site is a whiteboard in use, not a gallery of cards. Everything sits on one continuous board surface, a daylit whiteboard by day and a glass lightboard by night, and every element is one of three things: printed (Archivo), written with a marker (Kalam and hand-drawn rough.js strokes), or a physical object stuck to the board (paper sheets, sticky notes, tape, round magnets), with Kevin's toon self standing in front of it. A single red marker line, the event thread, draws itself down the page as the visitor scrolls, with a red dot riding its tip. Sections only place anchors for it; pinned scenes take the dot over and hand it back.\n\nDensity is low and the pacing is generous: one 1200px column, 112px to 160px of open board between sections, and few objects, each carrying one specific fact. Motion is scroll-led and physical: strokes draw themselves, notes get slapped on and settle at a tilt, sheets swing in from their magnets, the hero name rises out of a mask. UI transitions use one strong ease-out curve; scroll scenes are scrubbed so the reader controls the pace. Under reduced motion everything collapses to the finished board, fully drawn and fully readable.\n\nThe world refuses the dark portfolio template of a glowing avatar on a black stage with glowing cards. Kevin's toon self stands in front of the board, lit like a vinyl toy, and a chibi version of him walks beside the red line. At night the board becomes a glass lightboard lit from its top edge by an LED rail, and only marker ink glows; paper, notes and controls stay matte. Two boards, one world: the same markers, papers and notes exist in both themes.",
+    "keyCharacteristics": [
+      "One flat board surface with a faint sheen and half-erased ghost marks; sections never get their own background.",
+      "Four marker inks (black, blue, red, green) plus paper materials (white paper, four sticky-note colors, tape, highlighter).",
+      "Printed type in Archivo extra bold with tight tracking; handwriting in Kalam for short annotations only.",
+      "Hand-drawn rough.js strokes with fixed seeds, revealed by drawing, never by fading.",
+      "Square-cornered paper objects tilted within 3 degrees, resting on soft downward shadows.",
+      "The red event thread and its dot as the signature device, with mini Kevin, a chibi of the same avatar, walking beside its tip on wide screens.",
+      "A complete static board under reduced motion, not a missing one."
+    ],
+    "rules": [
+      {
+        "name": "The Four Markers Rule",
+        "body": "Every ink on the board is black, blue, red or green. Anything else that carries color is a material (paper, sticky note, tape, highlighter), never a fifth ink. Brand logos on the stack magnets are drawn in white on marker colors, never in brand colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Acts, Red Travels Rule",
+        "body": "Blue is the only color of action: the primary fill, the focus ring, tags and links. Red draws the route and circles the proof. Red never fills a button, a card or a background; its only fills are small round things (the thread dot, magnets).",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Stays Paper Rule",
+        "body": "Paper and sticky notes stay light in both themes, so text on them is always Paper Ink or a fixed dark gray, never a theme ink that turns light at night.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marker Text Contrast Rule",
+        "body": "On the daylight board red (#c3322a) measures 4.99:1 and green (#23714a) 5.38:1, so both pass AA as text at any size; they were darkened from #d23a2e and #2a7f50 for exactly that reason. Any new marker color has to clear 4.5:1 on #f3f4f1 before it carries words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Print and Hand Rule",
+        "body": "Archivo prints everything a reader must parse: section headings, body copy, buttons, links, names. Kalam only writes what a person would scribble on a board: dates, captions, note labels, diagram labels and short margin notes. Never more than a phrase, never a section heading, never a paragraph.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Punctuation Rule",
+        "body": "Visible copy uses plain punctuation only: no em dashes, en dashes, curly quotes, ellipsis characters, arrow characters or middle dots. Ranges are written in words (\"ago 2021 a ene 2022\"); arrows are drawn with the marker or come from the icon set, never typed.",
+        "section": "typography"
+      },
+      {
+        "name": "The 12px Floor Rule",
+        "body": "No text renders below 12px. Fluid diagram labels clamp at 12px and disappear on diagrams narrower than 520px rather than shrink further; running text stays at 15px or more.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stuck, Not Floating Rule",
+        "body": "A shadow means an object is stuck to the board: a short contact shadow plus a long, negative-spread fall-off pointing down. No hard offset shadows, no shadows on text or on the board, no elevation ladder.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Only Ink Glows Rule",
+        "body": "At night, marker strokes and the highlighter glow; paper, notes, buttons and the nav never do.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Fixed Seed Rule",
+        "body": "Every hand-drawn shape carries its own explicit seed, so the same wobble renders every time and can be drawn on scroll without flicker. A stroke that changes between renders is a bug.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Tilt, Don't Round Rule",
+        "body": "Physical objects get their character from tilt and shadow, never from rounded corners; only controls are rounded.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep every section on the one board surface (#f3f4f1 by day, #0f1316 by night) and separate sections with open board (112px to 160px), never with background bands.",
+      "Do draw lines, frames, arrows, rings and underlines as rough.js marker strokes (1.4px to 3.4px, explicit seed) and reveal them by drawing, not by fading.",
+      "Do reserve the blue primary button for the contact action; every other action is a ghost button.",
+      "Do put new facts on paper objects: square corners, a tilt within 3 degrees, paper rest or note rest shadow, Paper Ink text in both themes.",
+      "Do give every new section thread anchors in the gutter lane so the red line passes through it, and end the run with a gap anchor before any pinned scene.",
+      "Do ship a reduced-motion version of every scroll scene that shows its finished state, fully drawn and readable.",
+      "Do draw content that does not exist yet as a marker sketch with a Kalam label."
+    ],
+    "donts": [
+      "Don't build the dark portfolio template (a glowing avatar on a black stage, glowing cards); Kevin stands on the board itself, and at night only marker ink and the highlighter glow.",
+      "Don't add kicker or eyebrow labels above section headings; a heading stands alone, with an optional lead below it.",
+      "Don't fill a button, card or background with red; red is the thread, its dot and the marks around proof.",
+      "Don't add a fifth ink or recolor the stack magnets in brand colors.",
+      "Don't round the corners of sheets or notes, and don't use hard offset shadows.",
+      "Don't set section headings, paragraphs, buttons or links in Kalam.",
+      "Don't type em dashes, en dashes, curly quotes, ellipsis characters, arrow characters or middle dots in visible copy.",
+      "Don't set red or green text below 19px bold on the daylight board; small words go in black, faded or blue ink.",
+      "Don't fill empty slots with stock imagery or invented figures; ghost marks carry words, never numbers."
+    ]
+  }
+}
