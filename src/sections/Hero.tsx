@@ -25,18 +25,22 @@ export function Hero() {
         const split = SplitText.create(q('[data-name]'), { type: 'chars', mask: 'chars', charsClass: 'ch' })
         const tl = gsap.timeline({ delay: 0.1 })
         tl.from(split.chars, { yPercent: 135, duration: 1.05, stagger: 0.03, ease: 'expo.out' }, 0)
-          .from(q('[data-avatar]'), { y: 90, opacity: 0, duration: 1.25, ease: 'expo.out' }, 0.3)
+          // the rise in has its own wrapper: [data-avatar] carries the lift when leaving the hero, and a
+          // touch scroll during the intro would otherwise record the rise's start (90px) as where he is
+          .from(q('[data-avatar-rise]'), { y: 90, opacity: 0, duration: 1.25, ease: 'expo.out' }, 0.3)
           .from(q('[data-underline] path'), { drawSVG: '0%', duration: 0.9, ease: 'power2.inOut' }, 0.75)
           .from(q('[data-sub]'), { y: 18, opacity: 0, filter: 'blur(8px)', duration: 0.9, ease: 'expo.out' }, 0.9)
           .from(q('[data-cta] > *'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' }, 1.0)
           .from(q('[data-note]'), { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power2.inOut' }, 1.6)
           .from(q('[data-note-arrow] path'), { drawSVG: '0%', duration: 0.7, ease: 'power2.inOut' }, 1.95)
 
-        // leaving the hero: the name splits, the avatar rises a little and the side copy lifts away
-        const out = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 } })
+        // leaving the hero: the name splits, the avatar rises a little and the side copy lifts away.
+        // Below 1024px, where he stands under the name, he rises only a touch, so his head never
+        // climbs over the name while it is still on screen.
+        const out = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } })
         out.to(q('[data-line="1"]'), { xPercent: -16, ease: 'none' }, 0)
           .to(q('[data-line="2"]'), { xPercent: 16, ease: 'none' }, 0)
-          .to(q('[data-avatar]'), { y: -70, ease: 'none' }, 0)
+          .to(q('[data-avatar]'), { y: () => (window.innerWidth >= 1024 ? -70 : -24), ease: 'none' }, 0)
           .to(q('[data-side]'), { y: -70, opacity: 0, ease: 'none' }, 0)
           .to(q('[data-ghost]'), { y: 90, ease: 'none' }, 0)
         return () => split.revert()
@@ -77,9 +81,15 @@ export function Hero() {
           </span>
         </h1>
 
-        <div data-avatar className="relative z-[2] -mt-[clamp(4.6rem,12.5vw,10.5rem)] w-[min(86vw,460px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px)] lg:-translate-x-1/2">
-          <div data-avatar-inner className="avatar-fade will-change-transform">
-            <HeroAvatar label={t.hero.avatarAlt} />
+        {/* phones and tablets: he stands right under his name, the top of his hair just under the red underline,
+            so the whole name reads (0.022 of his width is his hair, the baseline sits 0.088 of the name size
+            above the line's bottom), and the copy follows under him; from 1024px he stands in front of the
+            name, the head over the second line */}
+        <div data-avatar className="relative z-[2] mt-[calc(-0.028*clamp(4rem,14.2vw,12.5rem)_-_0.022*min(80vw,420px))] w-[min(80vw,420px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px)] lg:-translate-x-1/2">
+          <div data-avatar-rise>
+            <div data-avatar-inner className="avatar-fade will-change-transform">
+              <HeroAvatar label={t.hero.avatarAlt} />
+            </div>
           </div>
           <div data-side className="pointer-events-none absolute left-[94%] top-[54%] hidden w-[200px] items-start gap-1 xl:flex">
             <svg data-note-arrow aria-hidden="true" viewBox="0 0 60 60" className="marker mt-4 h-11 w-11 shrink-0 -scale-x-100 overflow-visible text-[var(--green)]">
@@ -90,8 +100,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* phones and tablets: the copy sits under the avatar */}
-        <div className="relative z-[3] -mt-6 flex w-full flex-col items-center gap-7 pb-20 text-center lg:hidden">
+        {/* phones and tablets: the copy sits under the avatar, never over him */}
+        <div className="relative z-[3] mt-2 flex w-full flex-col items-center gap-7 pb-20 text-center lg:hidden">
           {sub}
           {cta}
         </div>

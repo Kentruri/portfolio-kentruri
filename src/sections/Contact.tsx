@@ -4,7 +4,7 @@ import { usePrefs } from '../lib/prefs'
 import { gsap, MOTION_OK, SplitText, useGSAP } from '../lib/gsap'
 import { Rough } from '../lib/rough'
 import { ThreadPoint } from '../components/Thread'
-import { AvatarSlot, LandingSlot } from '../components/AvatarSlot'
+import { CornerSlot, LandingSlot } from '../components/AvatarSlot'
 import { EMAIL, LINKS } from '../content/copy'
 import { scrollToTop } from '../lib/smooth'
 
@@ -46,9 +46,10 @@ export function Contact() {
   return (
     <>
       <section id="contacto" ref={root} tabIndex={-1} className="relative z-[2] mx-auto max-w-[1100px] px-5 pb-24 pt-32 outline-none sm:px-8 sm:pb-32 sm:pt-44">
-        <div data-board className="relative px-5 pb-16 pt-24 text-center sm:px-12 sm:pb-20 sm:pt-28">
-          <AvatarSlot className="absolute left-1/2 top-0 z-[3] -translate-x-1/2 -translate-y-[97%]" />
-          <LandingSlot className="absolute bottom-[6px] left-[2%] z-[3] -translate-x-[18%]" />
+        {/* below 1280px the board keeps room at its bottom for the small mini Kevin, under the buttons */}
+        <div data-board className="relative px-5 pb-24 pt-24 text-center sm:px-12 sm:pb-[120px] sm:pt-28 xl:pb-20">
+          <LandingSlot className="absolute bottom-[6px] left-[2%] z-[3] hidden -translate-x-[18%] xl:block" />
+          <CornerSlot className="absolute bottom-[6px] right-[2%] z-[3] xl:hidden" />
           <svg aria-hidden="true" viewBox="0 0 1000 520" preserveAspectRatio="none" className="marker pointer-events-none absolute inset-0 h-full w-full overflow-visible text-[var(--red)]">
             <g data-frame>
               <Rough shape={{ kind: 'rectangle', x: 6, y: 8, w: 988, h: 504 }} options={{ strokeWidth: 3, roughness: 1.7, seed: 301 }} />

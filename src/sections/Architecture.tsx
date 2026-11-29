@@ -1,6 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePrefs } from '../lib/prefs'
-import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { Rough, arrowHead } from '../lib/rough'
 import { GUTTER_L, ThreadPoint } from '../components/Thread'
 import { useReducedMotion } from '../lib/useReducedMotion'
@@ -8,6 +8,10 @@ import { useReducedMotion } from '../lib/useReducedMotion'
 /*
   The pinned scene: a request travels React, API, SNS and SQS, Lambda, LLM and RAG,
   and finally the AWS bill. Each hop draws its box, lights it and swaps the story.
+  Below 1024px the story cards sit under the diagram, so the diagram shrinks until
+  the tallest card fits in the screen with it; on a screen too short for that (the
+  diagram would be under 250px wide) the scene is not pinned and the six steps
+  stack, the way they do with reduced motion, so no card is ever cut off.
 */
 
 const W = 760
@@ -39,11 +43,59 @@ export function Architecture() {
   const { t, lang } = usePrefs()
   const root = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  // too short a screen for the pinned scene: the steps stack instead
+  const [stack, setStack] = useState(false)
+  const still = reduce || stack
   const n = t.arch.nodes
+
+  // below 1024px: how wide the diagram may be so the tallest card still fits under it
+  useEffect(() => {
+    const el = root.current
+    const stage = el?.querySelector<HTMLElement>('[data-stage]')
+    const grid = el?.querySelector<HTMLElement>('[data-grid]')
+    const header = el?.querySelector<HTMLElement>('[data-head]')
+    if (!el || !stage || !grid || !header) return
+    const fit = () => {
+      const tallest = Math.max(...[...el.querySelectorAll<HTMLElement>('[data-card]')].map((c) => c.offsetHeight))
+      // the cards' box is as tall as the tallest card, so a long one is never centered half out of the stage
+      stage.style.setProperty('--cards-h', `${48 + tallest}px`)
+      if (reduce || window.innerWidth >= 1024) {
+        stage.style.removeProperty('--diag-w')
+        // from 1024px the cards sit beside the diagram: on a short screen (a 720px tall laptop) the scene
+        // starts up to 32px higher, still under the nav, and keeps less room at its foot; if the tallest
+        // card still would not fit, the steps stack here too
+        const room = window.innerHeight - 112 - 24 - header.offsetHeight - 16
+        const need = reduce ? 0 : Math.max(0, 48 + tallest - room + 6)
+        const lift = Math.min(32, need)
+        const trim = Math.min(16, need - lift)
+        stage.style.setProperty('--stage-pt', `${112 - lift}px`)
+        stage.style.setProperty('--stage-pb', `${24 - trim}px`)
+        setStack(need - lift - trim > 0)
+        return
+      }
+      // step counter row, and the room the cards' box keeps at least
+      const cards = Math.max(48 + tallest, window.innerWidth >= 640 ? 340 : 300)
+      // stage padding (96 top, 24 bottom), the grid's top padding and its gap
+      const diagH = window.innerHeight - 168 - header.offsetHeight - cards - 6
+      const w = Math.min(grid.clientWidth, 720, (diagH * W) / H)
+      const fits = w >= 250
+      stage.style.setProperty('--diag-w', fits ? `${Math.floor(w)}px` : 'min(100%, 720px)')
+      setStack(!fits)
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(grid)
+    window.addEventListener('resize', fit)
+    document.fonts?.ready.then(fit).catch(() => {})
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit) }
+  }, [reduce, lang])
+  // the thread and the pins measure again once the layout changes
+  useEffect(() => { ScrollTrigger.refresh() }, [stack])
   const labels = [n.react, n.api, n.events, n.lambda, n.ai]
 
   useGSAP(
     () => {
+      if (stack) return
       const q = gsap.utils.selector(root)
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
@@ -124,10 +176,10 @@ export function Architecture() {
         tl.fromTo(q('[data-diagram]'), { scale: 0.94 }, { scale: 1.02, ease: 'none', duration: STEPS }, 0)
       })
     },
-    { scope: root, dependencies: [lang, reduce], revertOnUpdate: true },
+    { scope: root, dependencies: [lang, reduce, stack], revertOnUpdate: true },
   )
 
-  const cardBase = reduce ? 'relative' : 'absolute inset-x-0 top-0'
+  const cardBase = still ? 'relative' : 'absolute inset-x-0 top-0'
 
   return (
     <section id="arquitectura" ref={root} tabIndex={-1} className="relative z-[2] pt-24 outline-none sm:pt-32">
@@ -135,18 +187,18 @@ export function Architecture() {
       <div className="mx-auto h-px max-w-[1200px] px-5 sm:px-8">
         <div className="relative h-px">
           <ThreadPoint className={`${GUTTER_L} top-0`} />
-          <ThreadPoint gap className={`${GUTTER_L} top-10`} />
+          <ThreadPoint gap={!still} className={`${GUTTER_L} top-10`} />
         </div>
       </div>
 
-      <div data-stage className={`relative ${reduce ? 'py-10' : 'h-[100dvh]'} overflow-hidden`}>
-        <div className={`mx-auto flex max-w-[1200px] flex-col px-5 sm:px-8 ${reduce ? '' : 'h-full pb-6 pt-24 lg:pt-28'}`}>
-          <header className="shrink-0">
+      <div data-stage className={`relative ${still ? 'py-10' : 'h-[100dvh]'} overflow-hidden`}>
+        <div className={`mx-auto flex max-w-[1200px] flex-col px-5 sm:px-8 ${still ? '' : 'h-full pb-6 pt-24 lg:pb-[var(--stage-pb,1.5rem)] lg:pt-[var(--stage-pt,7rem)]'}`}>
+          <header data-head className="shrink-0">
             <h2 className="max-w-[20ch] text-[clamp(2.25rem,4.4vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.04em]">{t.arch.title}</h2>
             <p className="mt-3 hidden max-w-[60ch] text-lg leading-relaxed text-[var(--ink-2)] sm:block">{t.arch.lead}</p>
           </header>
-        <div className="grid min-h-0 flex-1 grid-rows-[auto_1fr] items-center gap-6 pt-6 lg:grid-cols-[1.3fr_0.7fr] lg:grid-rows-1 lg:gap-12 lg:pt-4">
-          <div data-diagram className="relative mx-auto w-[min(100%,720px,calc((100dvh-330px)*760/560))] origin-center" style={{ containerType: 'inline-size', aspectRatio: `${W} / ${H}` }}>
+        <div data-grid className="grid min-h-0 flex-1 grid-rows-[auto_1fr] items-center gap-6 pt-6 lg:grid-cols-[1.3fr_0.7fr] lg:grid-rows-1 lg:gap-12 lg:pt-4">
+          <div data-diagram className="relative mx-auto w-[var(--diag-w,min(100%,720px,calc((100dvh-330px)*760/560)))] origin-center" style={{ containerType: 'inline-size', aspectRatio: `${W} / ${H}` }}>
             <svg viewBox={`0 0 ${W} ${H}`} className="marker absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
               <g data-cloud className="text-[var(--red)]">
                 <Rough shape={{ kind: 'path', d: CLOUD }} options={{ strokeWidth: 2.2, roughness: 1.6, seed: 41 }} />
@@ -212,8 +264,8 @@ export function Architecture() {
             </div>
           </div>
 
-          <div className={`relative self-start lg:self-center ${reduce ? '' : 'min-h-[300px] sm:min-h-[340px]'}`} aria-live="polite">
-            {!reduce && (
+          <div className={`relative self-start lg:self-center ${still ? '' : 'min-h-[max(300px,var(--cards-h,0px))] sm:min-h-[max(340px,var(--cards-h,0px))]'}`} aria-live="polite">
+            {!still && (
               <div className="mb-5 flex items-center gap-3" aria-hidden="true">
                 <span className="hand text-lg font-bold text-[var(--red)] marker">
                   {t.arch.stepLabel} <span data-counter>1</span> {t.arch.of} {STEPS}
@@ -225,7 +277,7 @@ export function Architecture() {
                 </span>
               </div>
             )}
-            <div className={`relative ${reduce ? 'grid gap-10' : ''}`}>
+            <div className={`relative ${still ? 'grid gap-10' : ''}`}>
               {t.arch.steps.map((s, i) => (
                 <article key={i} data-card className={cardBase}>
                   <h3 className="text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">{s.title}</h3>
