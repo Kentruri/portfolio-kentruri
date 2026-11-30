@@ -29,7 +29,9 @@ export function Certifications() {
           const disc = item.querySelector('[data-disc]')
           const ring = item.querySelectorAll('[data-ring] path')
           const text = item.querySelectorAll('[data-text] > *')
-          const from = { x: (i - 2) * -70 + (i % 2 ? 90 : -90), y: -220 - (i % 3) * 60, rotate: (i % 2 ? 1 : -1) * (30 + i * 6), scale: 1.25, opacity: 0 }
+          // each disc is pressed onto the board from just below its spot: coming from above, it flew
+          // over the section title while the scroll held it mid-way
+          const from = { x: (i % 2 ? 1 : -1) * 30, y: 90 + (i % 3) * 30, rotate: (i % 2 ? 1 : -1) * (18 + i * 4), scale: 1.2, opacity: 0 }
           tl.fromTo(disc, from, { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, ease: 'back.out(1.4)', duration: 0.6 }, i * 0.16)
             .fromTo(ring, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'power2.inOut', duration: 0.35 }, i * 0.16 + 0.45)
             .fromTo(text, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.05 }, i * 0.16 + 0.4)

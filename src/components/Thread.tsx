@@ -20,6 +20,7 @@ const TIP = 0.62 // the tip sits at 62% of the viewport height
 const STEP = 5 // px of path per lookup sample
 
 const r1 = (v: number) => +v.toFixed(1)
+const between = (v: number, a: number, b: number) => Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b))
 
 function buildPath(points: Pt[]) {
   const runs: Pt[][] = [[]]
@@ -39,7 +40,12 @@ function buildPath(points: Pt[]) {
       const p1 = run[i]
       const p2 = run[i + 1]
       const p3 = run[i + 2] ?? p2
-      const s: Seg = [x0, y0, r1(p1.x + (p2.x - p0.x) / 9), r1(p1.y + (p2.y - p0.y) / 7), r1(p2.x - (p3.x - p1.x) / 9), r1(p2.y - (p3.y - p1.y) / 7), r1(p2.x), r1(p2.y)]
+      // The controls stay between the two anchors' heights, in order, so no stretch of the line turns
+      // back up: after a long run, a short step (the swing under the magnet pit) made the curve dive
+      // past its anchor and loop back, and the dot went down and then up.
+      const ay = between(p1.y + (p2.y - p0.y) / 7, p1.y, p2.y)
+      const by = between(p2.y - (p3.y - p1.y) / 7, ay, p2.y)
+      const s: Seg = [x0, y0, r1(p1.x + (p2.x - p0.x) / 9), r1(ay), r1(p2.x - (p3.x - p1.x) / 9), r1(by), r1(p2.x), r1(p2.y)]
       d += ` C${s[2]} ${s[3]} ${s[4]} ${s[5]} ${s[6]} ${s[7]}`
       segs.push(s)
       x0 = s[6]

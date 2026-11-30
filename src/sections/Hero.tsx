@@ -86,7 +86,12 @@ export function Hero() {
             so the whole name reads (0.022 of his width is his hair, the baseline sits 0.088 of the name size
             above the line's bottom), and the copy follows under him; from 1024px the name is one line and
             he stands under it, no taller than leaves the top of his hair below the name */}
-        <div data-avatar className="relative z-[2] mt-[calc(-0.028*clamp(4rem,14.2vw,12.5rem)_-_0.022*min(80vw,420px))] w-[min(80vw,420px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px,calc((87vh_-_1.04*min(8.2vw,13vh))/1.117))] lg:-translate-x-1/2">
+        {/* The outer box places him; GSAP only moves [data-avatar] inside it. GSAP folds a CSS translate on
+            the element it animates into its own transform once, so a class translate there stuck when a
+            tablet turned across 1024px. Below 1024px he sits 8% of his width right, which puts his head,
+            not the box with the waving hand, on the name's axis. */}
+        <div className="relative z-[2] mt-[calc(-0.028*clamp(4rem,14.2vw,12.5rem)_-_0.022*min(80vw,420px))] w-[min(80vw,420px)] translate-x-[8%] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px,calc((87vh_-_1.04*min(8.2vw,13vh))/1.117))] lg:-translate-x-1/2">
+        <div data-avatar className="relative">
           <div data-avatar-rise>
             <div data-avatar-inner className="avatar-fade will-change-transform">
               <HeroAvatar label={t.hero.avatarAlt} />
@@ -99,6 +104,7 @@ export function Hero() {
             </svg>
             <p data-note className="hand marker -rotate-3 text-[19px] font-bold leading-tight text-[var(--green)]">{t.hero.note}</p>
           </div>
+        </div>
         </div>
 
         {/* phones and tablets: the copy sits under the avatar, never over him */}
@@ -114,7 +120,7 @@ export function Hero() {
           <ThreadPoint className={`${GUTTER_R} top-[58%] hidden lg:block`} />
           <ThreadPoint className="right-[6%] bottom-[6%] hidden lg:block" />
           <ThreadPoint className="left-[8%] bottom-[-40px] hidden lg:block" />
-          <ThreadPoint className="right-[10px] top-[52%] lg:hidden" />
+          <ThreadPoint className="right-[10px] top-[36%] lg:hidden" />
           <ThreadPoint className="right-[10px] bottom-[24px] lg:hidden" />
         </div>
       </div>
