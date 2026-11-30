@@ -145,6 +145,9 @@ export function Thread({ scope }: { scope: React.RefObject<HTMLElement | null> }
       const mr = main.getBoundingClientRect()
       mainTop = mr.top + window.scrollY
       const w = main.clientWidth
+      // the line's own box counts in main's scroll height, so it goes flat before measuring: kept at
+      // its old height, a page that got shorter (a window resized wider) stayed long, empty at the end
+      svg.style.height = '0px'
       const h = main.scrollHeight
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
       svg.style.height = `${h}px`
