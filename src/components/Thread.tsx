@@ -8,6 +8,8 @@ import { feedRider } from '../lib/rider'
   draws itself as the visitor scrolls, with the red dot riding its tip. Every
   section places invisible anchors (ThreadPoint) for the line to pass through.
   An anchor marked "gap" ends a run, so pinned scenes can take the dot over.
+  Each run is its own <path>: Chrome starts the dash pattern again at every
+  subpath, so one path with several runs drew the later runs ahead of the dot.
 */
 
 type Pt = { x: number; y: number; gap: boolean }
@@ -25,13 +27,13 @@ function buildPath(points: Pt[]) {
     runs[runs.length - 1].push(p)
     if (p.gap) runs.push([])
   }
-  let d = ''
+  const ds: string[] = []
   const segs: Seg[] = []
   for (const run of runs) {
     if (run.length < 2) continue
     let x0 = r1(run[0].x)
     let y0 = r1(run[0].y)
-    d += `M${x0} ${y0}`
+    let d = `M${x0} ${y0}`
     for (let i = 0; i < run.length - 1; i++) {
       const p0 = run[i - 1] ?? run[i]
       const p1 = run[i]
@@ -43,15 +45,16 @@ function buildPath(points: Pt[]) {
       x0 = s[6]
       y0 = s[7]
     }
+    ds.push(d)
   }
-  return { d, segs }
+  return { ds, segs }
 }
 
 /*
   Points every STEP px along the path, computed from its own cubics. Asking the
   browser for each point (getPointAtLength) walks the whole path every time,
   which took about half a second on this long page at every refresh.
-  `total` is the browser's length of the path, so the dash offset that draws
+  `total` is the browser's length of all runs, so the dash offsets that draw
   the line and these points agree to the pixel.
 */
 function samplePath(segs: Seg[], total: number) {
@@ -112,19 +115,21 @@ function samplePath(segs: Seg[], total: number) {
 
 export function Thread({ scope }: { scope: React.RefObject<HTMLElement | null> }) {
   const svgRef = useRef<SVGSVGElement>(null)
-  const pathRef = useRef<SVGPathElement>(null)
+  const linesRef = useRef<SVGGElement>(null)
   const dotRef = useRef<SVGGElement>(null)
   const { lang } = usePrefs()
 
   useEffect(() => {
     const main = scope.current
     const svg = svgRef.current
-    const path = pathRef.current
+    const lines = linesRef.current
     const dot = dotRef.current
-    if (!main || !svg || !path || !dot) return
+    if (!main || !svg || !lines || !dot) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     let total = 0
+    // one path per run, with where it starts along the whole line
+    let runs: { el: SVGPathElement; len: number; start: number; drawn: number }[] = []
     let cumY: Float32Array = new Float32Array(0)
     let xs: Float32Array = new Float32Array(0)
     let ys: Float32Array = new Float32Array(0)
@@ -157,18 +162,27 @@ export function Thread({ scope }: { scope: React.RefObject<HTMLElement | null> }
       const pts: Pt[] = anchors
         .filter((a) => a.offsetParent !== null)
         .map((a) => ({ ...pos(a), gap: a.dataset.thread === 'gap' }))
-      const { d, segs } = buildPath(pts)
-      path.setAttribute('d', d)
-      total = path.getTotalLength()
+      const { ds, segs } = buildPath(pts)
+      while (lines.childElementCount > ds.length) lines.lastElementChild!.remove()
+      while (lines.childElementCount < ds.length) lines.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'))
+      total = 0
+      runs = ds.map((d, i) => {
+        const el = lines.children[i] as SVGPathElement
+        el.setAttribute('d', d)
+        const len = el.getTotalLength()
+        el.style.strokeDasharray = `${len} ${len}`
+        const run = { el, len, start: total, drawn: -1 }
+        total += len
+        return run
+      })
       ;({ xs, ys, cumY } = samplePath(segs, total))
-      path.style.strokeDasharray = `${total} ${total}`
       draw(window.scrollY)
     }
 
     const draw = (scroll: number, velocity = 0) => {
       if (!total) return
       if (reduce) {
-        path.style.strokeDashoffset = '0'
+        for (const run of runs) run.el.style.strokeDashoffset = '0'
         dot.style.opacity = '0'
         return
       }
@@ -182,7 +196,12 @@ export function Thread({ scope }: { scope: React.RefObject<HTMLElement | null> }
         else hi = mid
       }
       const len = Math.min(total, lo * STEP)
-      path.style.strokeDashoffset = `${total - len}`
+      for (const run of runs) {
+        const drawn = Math.min(run.len, Math.max(0, len - run.start))
+        if (drawn === run.drawn) continue
+        run.drawn = drawn
+        run.el.style.strokeDashoffset = `${run.len - drawn}`
+      }
       const atEnd = lo >= cumY.length - 1
       const r = 11
       const clampX = (x: number) => Math.min(Math.max(x, r), main.clientWidth - r)
@@ -228,7 +247,7 @@ export function Thread({ scope }: { scope: React.RefObject<HTMLElement | null> }
       className="marker pointer-events-none absolute left-0 top-0 z-[1] w-full text-[var(--red)]"
       preserveAspectRatio="none"
     >
-      <path ref={pathRef} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <g ref={linesRef} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
       <g ref={dotRef} style={{ opacity: 0, willChange: 'transform' }}>
         <circle r="10" fill="currentColor" opacity="0.16" />
         <circle r="6" fill="currentColor" />

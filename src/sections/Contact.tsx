@@ -29,7 +29,7 @@ export function Contact() {
     () => {
       const q = gsap.utils.selector(root)
       gsap.matchMedia().add(MOTION_OK, () => {
-        const split = SplitText.create(q('[data-title]'), { type: 'words,chars', mask: 'chars', charsClass: 'ch' })
+        const split = SplitText.create(q('[data-title]'), { type: 'words,chars', mask: 'chars', charsClass: 'ch', wordsClass: 'whitespace-nowrap' })
         const tl = gsap.timeline({ scrollTrigger: { trigger: q('[data-board]')[0], start: 'top 82%', end: 'top 22%', scrub: 0.7 } })
         tl.fromTo(q('[data-frame] path'), { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', duration: 1 }, 0)
           .from(split.chars, { yPercent: 130, stagger: 0.025, duration: 0.5, ease: 'power3.out' }, 0.15)
@@ -47,7 +47,7 @@ export function Contact() {
     <>
       <section id="contacto" ref={root} tabIndex={-1} className="relative z-[2] mx-auto max-w-[1100px] px-5 pb-24 pt-32 outline-none sm:px-8 sm:pb-32 sm:pt-44">
         {/* below 1280px the board keeps room at its bottom for the small mini Kevin, under the buttons */}
-        <div data-board className="relative px-5 pb-24 pt-24 text-center sm:px-12 sm:pb-[120px] sm:pt-28 xl:pb-20">
+        <div data-board className="relative px-5 pb-[106px] pt-24 text-center sm:px-12 sm:pb-[130px] sm:pt-28 xl:pb-20">
           <LandingSlot className="absolute bottom-[6px] left-[2%] z-[3] hidden -translate-x-[18%] xl:block" />
           <CornerSlot className="absolute bottom-[6px] right-[2%] z-[3] xl:hidden" />
           <svg aria-hidden="true" viewBox="0 0 1000 520" preserveAspectRatio="none" className="marker pointer-events-none absolute inset-0 h-full w-full overflow-visible text-[var(--red)]">
@@ -58,7 +58,7 @@ export function Contact() {
           <ThreadPoint className="left-0 top-[6%]" />
           <ThreadPoint className="left-[4%] top-[3%] md:left-[6%] md:top-[30%]" />
           <p data-arrive className="hand marker absolute left-[3%] top-[36%] hidden max-w-[10ch] -rotate-6 text-left text-lg font-bold leading-tight text-[var(--red)] xl:block">{t.contact.arrive}</p>
-          <h2 data-title className="mx-auto max-w-[14ch] text-[clamp(2.75rem,8vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+          <h2 data-title className="mx-auto max-w-[14ch] text-[length:clamp(min(2.75rem,calc(15vw_-_12px)),8vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
             {t.contact.title}
           </h2>
           <p data-sub className="mx-auto mt-7 max-w-[44ch] text-lg leading-relaxed text-[var(--ink-2)] sm:text-xl">{t.contact.sub}</p>

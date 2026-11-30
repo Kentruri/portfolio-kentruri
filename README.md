@@ -55,7 +55,7 @@ Son dos versiones del mismo avatar. En el inicio estás tú en caricatura. Al ba
 
 ### Tú, en el inicio
 
-- **Dónde está**: centrado, delante de tu nombre en letras gigantes, de la cintura para arriba, saludando con una mano y con el marcador rojo en la otra. En teléfonos y tablets (menos de 1024 px) se para justo debajo del nombre, con el pelo bajo la línea roja, para que el nombre completo se lea.
+- **Dónde está**: centrado, debajo de tu nombre en letras gigantes (desde 1024 px el nombre va en una sola línea sobre su cabeza), de la cintura para arriba, saludando con una mano y con el marcador rojo en la otra. En teléfonos y tablets (menos de 1024 px) se para justo debajo del nombre, con el pelo bajo la línea roja, para que el nombre completo se lea.
 - **Cómo se mueve**: el cuerpo y el brazo son capas que se mueven con resortes, sin deformar la imagen, y la cabeza es 3D (`src/lib/puppet.ts` decide el movimiento y `src/lib/avatarGL.ts` lo dibuja con WebGL):
   - **la cabeza gira hacia el mouse en 3D**, como la de una persona: la imagen de tu cabeza va sobre una malla con relieve (un cráneo redondo que sale del contorno de la cabeza, la nariz adelante, las orejas a los lados) y la tarjeta gráfica la gira en cada cuadro, con perspectiva. Detrás va la parte de atrás del cráneo, que solo asoma en el borde del giro, así la cabeza nunca se ve cortada detrás de la oreja. El giro es continuo, sin saltos entre imágenes;
   - **parpadea con ojos cerrados de verdad** en cualquier ángulo. Gemini hizo tu misma imagen con los ojos cerrados, y se funde durante unos cuadros. A veces parpadea dos veces;
@@ -73,13 +73,13 @@ Son dos versiones del mismo avatar. En el inicio estás tú en caricatura. Al ba
 - camina por el margen junto a ella, dando pasos mientras haces scroll e inclinándose con la velocidad;
 - mira el cursor cuando te detienes y parpadea igual que el grande;
 - reacciona en cada sección: salta y saluda en proyectos, guiña en experiencia, salta en stack, sonríe en certificaciones, mira hacia arriba pensando en arquitectura;
-- en las escenas fijas (Experiencia y Arquitectura), mientras el punto rojo recorre la escena, él se queda completamente quieto en el margen, a la vista: no camina ni se mueve con el scroll;
+- en la escena fija de Experiencia, mientras el punto rojo recorre la escena, él se queda completamente quieto en el margen, a la vista: no camina ni se mueve con el scroll;
 - sigue la punta de la línea en la pantalla, así un scroll rápido o "volver arriba" nunca lo deja atrás;
 - aterriza parado sobre el borde de abajo del tablero de contacto, a la izquierda, saludando, a la vista aunque llegues al final de la página;
 - al pasarle el cursor, se mece un poco de lado a lado y sonríe con los ojos cerrados;
 - sus brazos salen de debajo de las mangas y su lienzo deja espacio a los lados, así un brazo levantado nunca se corta.
 
-Desde 1280 px viaja por toda la página. En teléfonos y tablets (menos de 1280 px) un mini más pequeño viaja por el borde derecho de la pantalla, a la altura de la punta de la línea roja: se ve entero donde el borde está libre y se sale de la pantalla cuando pasa al lado un texto, una etiqueta, un botón, un enlace o una imagen, así que nunca tapa nada. Aparece cuando el grande sale del inicio (el grande se encoge un poco y se desvanece), se queda quieto en las escenas fijas y al final aterriza pequeño en la esquina inferior derecha del tablero de contacto, debajo de los botones. Con movimiento reducido, los dos quedan quietos.
+Desde 1280 px viaja por toda la página. En teléfonos y tablets (menos de 1280 px) un mini más pequeño se para entero junto al borde derecho de la pantalla, en el hueco libre más cercano a la altura de la punta de la línea roja (sin textos, etiquetas, botones, enlaces ni imágenes al lado), y se desplaza con la página. Cuando su hueco sale de la pantalla se desvanece y aparece en el siguiente hueco libre, así que nunca tapa nada ni se ve cortado. Aparece cuando el grande sale del inicio (el grande se encoge un poco y se desvanece), espera fuera de la vista mientras dura la escena fija de Experiencia y al final aterriza una sola vez, pequeño, en la esquina inferior derecha del tablero de contacto, debajo de los botones, y se queda ahí. Con movimiento reducido, los dos quedan quietos.
 
 ### Bordes
 
@@ -127,7 +127,7 @@ Inicio, Proyectos, Sobre mí, Experiencia, Stack, Certificaciones, Arquitectura 
 ## Accesibilidad y rendimiento
 
 - Con `prefers-reduced-motion` no hay scroll suave, ni escenas fijadas, ni física: todo se ve completo y quieto.
-- En pantallas demasiado bajas para la escena de Arquitectura (un teléfono de 360x640, uno en horizontal o un portátil de poca altura), sus seis pasos se apilan en vez de fijarse, así ninguna tarjeta queda cortada. En las demás, el diagrama se achica lo justo para que la tarjeta más larga quepa debajo.
+- Arquitectura es un carrusel de seis pasos y no fija la página: se avanza con las flechas, los guiones de los pasos, las flechas del teclado o deslizando el dedo de lado en el teléfono, y el scroll vertical nunca se bloquea. El espacio de las tarjetas tiene la altura de la más larga, así que cambiar de paso no mueve la página. Con movimiento reducido los seis pasos se apilan.
 - Navegación con teclado, enlace para saltar al contenido y foco visible.
 - La física de los imanes se carga aparte y solo corre mientras la sección está en pantalla.
 

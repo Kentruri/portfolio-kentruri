@@ -99,6 +99,9 @@ const es = {
     ],
     stepLabel: 'Paso',
     of: 'de',
+    prevStep: 'Paso anterior',
+    nextStep: 'Paso siguiente',
+    goToStep: 'Ir al paso',
   },
   exp: {
     title: 'Experiencia',
@@ -297,6 +300,9 @@ const en: Copy = {
     ],
     stepLabel: 'Step',
     of: 'of',
+    prevStep: 'Previous step',
+    nextStep: 'Next step',
+    goToStep: 'Go to step',
   },
   exp: {
     title: 'Experience',

@@ -10,24 +10,23 @@ import { COMPACT_W, compactFigure, useCompactMode } from './AvatarSlot'
 
 /*
   Mini Kevin on phones and tablets (below 1280 px, motion allowed). The margins
-  are only a few pixels wide there, so the small one rides the right edge of the
-  screen at the height of the red line's tip. The copy is set flush left, so its
-  ragged right side leaves the most room by that edge, and the line itself runs in
-  the left gutter most of the way. He is in full view wherever the edge is free
-  and steps back out of the screen whenever a line of text, a tag, a button, a
-  link or a picture comes up beside him, so he never covers any of them (he looks
-  ahead of the scroll, so he is out of the way before anything arrives).
+  are only a few pixels wide there, so the small one stands, whole, on a free spot
+  by the right edge of the screen: the free spot nearest the height of the red
+  line's tip, with no line of text, tag, button, link, picture or card beside
+  him. The copy is set flush left, so its ragged right side is where such spots
+  are. His spot is held in page coordinates, so he scrolls with the page like
+  everything on it and never wobbles against it; when the spot leaves the screen
+  (or something fades into it) he fades out and pops up on the next free spot, so
+  he never slides over anything and never shows as a sliver.
   The big avatar hands over to him as the hero leaves: the big one shrinks a
-  little toward his head and fades while the small one pops in at the edge. While
-  a pinned scene plays he stands still (he may only step out of the way), and at
-  the end he lands small in the contact board's bottom-right corner, under the
-  buttons, coming in from the right edge.
-  He is fixed to the screen while he rides, like the pinned scenes, and moves with
-  the page once he lands, like the board.
+  little toward his head and fades while the small one pops in. While a pinned
+  scene plays he waits out of view, and at the end he lands once, small, in the
+  contact board's bottom-right corner under the buttons, and stays there until
+  the corner is almost out of view again.
 */
 
-// boxes he keeps clear of; text he keeps clear of line by line
-const OBSTACLES = 'a,button,input,select,textarea,img,video,picture,canvas,iframe,figure,.tag,[data-card]'
+// boxes he keeps clear of (links, buttons, media, tags, sticky notes, papers, cards); text line by line
+const OBSTACLES = 'a,button,input,select,textarea,img,video,picture,canvas,iframe,figure,.tag,.note,.paper,[data-card]'
 // not obstacles: himself, the faint ghost words of the board, screen reader text and the big avatar he takes over from
 const SKIP = '[data-rider], .ghost-marks, .sr-only, #inicio [data-avatar]'
 type Reaction = 'hop' | 'wave' | 'happy' | 'wink'
@@ -40,7 +39,7 @@ const REACTIONS: [string, Reaction[]][] = [
 ]
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
-type Near = { node: Node; text: boolean; top: number; bottom: number; scroll: number }
+type Near = { node: Node; text: boolean }
 
 export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | null> }) {
   const compact = useCompactMode()
@@ -86,7 +85,6 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
     mo.observe(main, { childList: true, subtree: true, characterData: true })
     const pick = () => {
       const vh = window.innerHeight
-      const sc = window.scrollY
       const seen = new Map<Element, DOMRect>()
       const rectOf = (e: Element) => {
         let r = seen.get(e)
@@ -98,42 +96,36 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
         const p = n.parentElement
         if (!p || !n.isConnected) continue
         const r = rectOf(p)
-        if (r.width > 0 && r.bottom > -600 && r.top < vh + 600) out.push({ node: n, text: true, top: r.top, bottom: r.bottom, scroll: sc })
+        if (r.width > 0 && r.bottom > -600 && r.top < vh + 600) out.push({ node: n, text: true })
       }
       for (const e of boxes) {
         if (!e.isConnected) continue
         const r = rectOf(e)
-        if (r.width > 0 && r.bottom > -600 && r.top < vh + 600) out.push({ node: e, text: false, top: r.top, bottom: r.bottom, scroll: sc })
+        if (r.width > 0 && r.bottom > -600 && r.top < vh + 600) out.push({ node: e, text: false })
       }
       near = out
     }
-    // the free room by the right edge over a band of the screen: exactly where he stands (a hard limit)
-    // and stretched ahead of the scroll (where he aims, so he steps out before anything arrives)
+    // what stands by the right edge of the screen now: the boxes of every line of text and every
+    // link, button, picture, tag or card that reaches into the strip he would stand in
     const range = document.createRange()
-    const room = { now: 0, ahead: 0 }
-    const measure = (top: number, bottom: number, ahead: number, vw: number) => {
-      let now = vw
-      let soon = vw
-      const sc = window.scrollY
-      const t0 = top - ahead
-      const b0 = bottom + ahead
-      for (const o of near) {
-        const slack = 240 + Math.abs(sc - o.scroll)
-        if (o.bottom < t0 - slack || o.top > b0 + slack || !o.node.isConnected) continue
-        let rects: ArrayLike<DOMRect>
-        if (o.text) { range.selectNodeContents(o.node); rects = range.getClientRects() } else rects = [(o.node as Element).getBoundingClientRect()]
-        for (let i = 0; i < rects.length; i++) {
-          const q = rects[i]
-          // things just past the right edge count ahead too: a pinned scene may slide them in sideways
-          if (q.width < 1 || q.height < 1 || q.right <= 0 || q.left >= vw + 160 || q.bottom < t0 || q.top > b0) continue
-          const free = Math.max(0, vw - q.right)
-          soon = Math.min(soon, free)
-          if (q.left < vw && q.bottom >= top && q.top <= bottom) now = Math.min(now, free)
-        }
+    let strip: { top: number; bottom: number }[] = []
+    const measureStrip = (left: number, vh: number) => {
+      const out: { top: number; bottom: number }[] = []
+      const add = (q: DOMRect) => {
+        if (q.width < 1 || q.height < 1 || q.right <= left || q.bottom < -40 || q.top > vh + 40) return
+        out.push({ top: q.top, bottom: q.bottom })
       }
-      room.now = now
-      room.ahead = soon
+      for (const o of near) {
+        if (!o.node.isConnected) continue
+        if (o.text) {
+          range.selectNodeContents(o.node)
+          const rs = range.getClientRects()
+          for (let i = 0; i < rs.length; i++) add(rs[i])
+        } else add((o.node as Element).getBoundingClientRect())
+      }
+      strip = out
     }
+    const clear = (top: number, bottom: number) => strip.every((q) => q.bottom < top || q.top > bottom)
 
     // how far the big avatar has handed over: 0 while his head is below 30% of the screen, 1 at 10%
     const handTarget = () => {
@@ -145,31 +137,30 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
 
     const ease = gsap.parseEase('power2.inOut')
     const smooth = (v: number) => v * v * (3 - 2 * v)
-    let tipY = 0
-    let vy = 0
-    let tipReady = false
-    let x = NaN // his figure's left edge on screen
-    let vx = 0
-    let shown = false
-    let wasParked = false
-    let parkX = NaN
-    let parkShown = false
-    let freeSince = -1
+    // Where he stands: a free spot by the right edge, held in page coordinates, so he scrolls with
+    // the page like everything on it (no wobble against the text). When his spot leaves the screen
+    // he fades out and pops up on the next free spot near the line's tip; at the end he lands in the
+    // board's corner. He changes spots by fading, never by sliding over anything.
+    type Spot = { kind: 'ledge'; y: number } | { kind: 'slot' } | null
+    let shown: Spot = null // the spot he is drawn at
+    let want: Spot = null // the spot he is heading for
+    let op = 0
+    let landing = false
     let hand = handTarget()
     let handV = 0
     let wasSmall = hand > 0.95
-    let ride = 0
     let clock = 0
     let waveUntil = 0
     let landed = false
-    let fixed = true
     let lastCollect = -1e9
     let lastPick = -1e9
     let pickScroll = -1e9
-    el.style.position = 'fixed'
+    let lastScroll = window.scrollY
+    let scrollV = 0
+    const same = (a: Spot, b: Spot) => (a === null || b === null ? a === b : a.kind === b.kind && (a.kind === 'slot' || (b.kind === 'ledge' && a.y === b.y)))
 
     const react = (r: Reaction) => {
-      if (riderState.gap || !shown) return // still while a pinned scene plays, and only when in view
+      if (riderState.gap || !shown || op < 0.9) return // still while a pinned scene plays, and only when in view
       const m = av.current?.mini()
       if (r === 'hop') m?.hop()
       if (r === 'wave') waveUntil = clock + 1.8
@@ -189,10 +180,12 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
       if (riderState.stamp === 0) return
       const vw = document.documentElement.clientWidth
       const vh = window.innerHeight
+      const scroll = window.scrollY
+      scrollV = scrollV * 0.8 + ((scroll - lastScroll) / dt) * 0.2
+      lastScroll = scroll
       const sc = fig / COMPACT_W
       const figH = MINI_RIG.feet.y * k * sc
-      const fresh = now - riderState.stamp < 140
-      const velocity = fresh ? riderState.velocity : 0
+      const left = vw - 6 - fig // his figure's left edge on a ledge
       const parked = riderState.gap
 
       // 1) the big one hands over to the small one as the hero leaves
@@ -208,89 +201,81 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
       if (hand > 0.95 && !wasSmall) { wasSmall = true; av.current?.mini()?.wink() }
       if (hand < 0.2) wasSmall = false
 
-      // 2) the height of the line's tip, followed on a soft spring
-      const sy = riderState.sy
-      if (!tipReady) { tipY = sy; tipReady = true }
-      const K = 70
-      vy = clamp(vy + (-K * (tipY - sy) - 2 * Math.sqrt(K) * vy) * dt, -1600, 1600)
-      tipY += vy * dt
-      if (Math.abs(tipY - sy) > vh * 0.9) { tipY = sy; vy = 0 }
-      const feet = tipY + 8
-
-      // 3) how far in from the right edge he may stand, never over anything
-      measure(feet - figH - 8, feet + 4, 40 + Math.min(140, Math.abs(velocity) * 0.2), vw)
-      // a little more room when his arms swing out: walking, and both arms up in a hop
-      const M = 3 + (inp.walk > 0 ? 5 : 0) + (av.current?.mini()?.hopping ? 8 : 0)
-      let aim = Math.max(vw - 6 - fig, vw - room.ahead + M)
-      const bound = vw - room.now + M
-      // a sliver of him would read as a glitch: under a third of his width he steps out (back in from 40%)
-      let wantShown = vw - aim >= fig * (shown ? 0.34 : 0.4)
-      // while a pinned scene plays he stays where he is: he may step out of the way, never further in.
-      // Out of the way, he comes back only once the edge has stayed free for a while, and stands still there.
-      if (parked && !wasParked) { parkX = x; parkShown = shown; freeSince = -1 }
-      wasParked = parked
-      if (parked) {
-        if (!parkShown) {
-          if (!wantShown) freeSince = -1
-          else if (freeSince < 0) freeSince = clock
-          else if (clock - freeSince > 0.6) { parkShown = true; parkX = aim }
-          if (!parkShown) wantShown = false
-        }
-        if (!wantShown) parkShown = false
-        if (Number.isFinite(parkX)) aim = Math.max(aim, parkX)
-      }
-      const out = vw + 10
-      const target = wantShown ? aim : out
-      if (!Number.isFinite(x)) x = out
-      const Kx = 90
-      vx = clamp(vx + (-Kx * (x - target) - 2 * Math.sqrt(Kx) * vx) * dt, -1800, 1800)
-      x += vx * dt
-      if (x < bound) { x = bound; vx = Math.max(vx, 0) }
-      shown = wantShown
-
-      // 4) and lands small in the board's corner at the end, coming in from the right edge
+      // 2) where he should be
+      measureStrip(left - 10, vh) // 10px clear of anything, on his left
+      const band = (feet: number) => clear(feet - figH - 12, feet + 6)
       const cs = slot.getBoundingClientRect()
-      const rest = document.documentElement.scrollHeight - vh - window.scrollY
-      const c = ease(Math.max(clamp((vh * 0.95 - cs.top) / (vh * 0.45)), clamp(1 - (rest - 30) / (vh * 0.5))))
-      ride += ((riderState.visible ? 1 : 0) - ride) * 0.12
-      let x0: number
-      let y0: number
-      let s: number
-      let op: number
-      if (c < 0.5) {
-        s = sc * mix(0.6, 1, popIn)
-        x0 = x + fig / 2 - midX * s
-        y0 = feet - feetY * s
-        op = popIn * ride * (1 - smooth(clamp(c / 0.5)))
-      } else {
-        s = cs.width / size.w
-        x0 = mix(vw + 6 - size.pad * s, cs.left, ease(clamp((c - 0.5) / 0.5)))
-        y0 = cs.top
-        op = 1
+      const rest = document.documentElement.scrollHeight - vh - scroll
+      // lands once the corner is well in view, leaves it only when it is almost gone again
+      if (!landing && (cs.top < vh * 0.82 || rest < 40)) landing = true
+      if (landing && cs.top > vh * 0.97 && rest > 80) landing = false
+      const top = Math.max(84, vh * 0.26) + figH // feet no higher than this: clear of the nav
+      const bottom = vh * 0.94
+      let forced = false
+      if (landing) want = { kind: 'slot' }
+      else if (parked || popIn < 0.05) want = null // a pinned scene plays: he waits out of the way
+      else {
+        const cur = want && want.kind === 'ledge' ? want.y - scroll : NaN
+        const ok = Number.isFinite(cur) && cur > top && cur < bottom && band(cur)
+        if (want && want.kind === 'ledge' && Number.isFinite(cur) && !band(cur)) forced = true
+        if (!ok) {
+          // the free spot nearest the tip line (62% of the screen), looking both ways
+          const aim = vh * 0.62 + 8
+          let found = NaN
+          for (let d = 0; d < vh && !Number.isFinite(found); d += 8) {
+            for (const f of d ? [aim + d, aim - d] : [aim]) {
+              if (f > top && f < bottom && band(f)) { found = f; break }
+            }
+          }
+          want = Number.isFinite(found) ? { kind: 'ledge', y: Math.round(found + scroll) } : null
+        }
       }
-      // fixed to the screen while riding, with the page once landing (the switch happens while he is unseen)
-      const wantFixed = c < 0.5
-      if (wantFixed !== fixed) { fixed = wantFixed; el.style.position = fixed ? 'fixed' : 'absolute' }
-      const mr = fixed ? { left: 0, top: 0 } : main.getBoundingClientRect()
-      el.style.transform = `translate3d(${(x0 - mr.left).toFixed(1)}px, ${(y0 - mr.top).toFixed(1)}px, 0) scale(${s.toFixed(4)})`
-      el.style.opacity = op.toFixed(3)
-      if (c > 0.85 && !landed) { landed = true; waveUntil = clock + 1.8; av.current?.mini()?.happy() }
-      if (c < 0.5) landed = false
-      if (import.meta.env.DEV) Object.assign(window, { __compact: { x, aim, bound, shown, parked, room: { ...room }, hand, popIn, c, op, near: near.length, texts: texts.length } })
+      // is the spot he is drawn at still good: on screen, clear of the nav, nothing beside him
+      const shownY = shown && shown.kind === 'ledge' ? shown.y - scroll : NaN
+      const shownOk = !shown || shown.kind === 'slot' || (shownY > top && shownY < bottom && band(shownY))
+      // something came into his spot (a block fading in): out at once, he never covers it
+      if (forced || (shown && shown.kind === 'ledge' && !band(shownY))) op = 0
+      // 3) fade out of the old spot (quickly), then pop up on the new one; never fade in on a spot that is not good
+      if (!same(shown, want)) {
+        op = Math.max(0, op - dt * 8)
+        if (op <= 0) shown = want
+      } else if (shown && shownOk) op = Math.min(1, op + dt * 5)
+      else op = Math.max(0, op - dt * 8)
+
+      // 4) draw him there
+      const mr = main.getBoundingClientRect()
+      let x0 = 0
+      let y0 = 0
+      let s = sc
+      if (shown && shown.kind === 'slot') {
+        s = cs.width / size.w
+        x0 = cs.left - mr.left
+        y0 = cs.top - mr.top
+      } else if (shown) {
+        s = sc * mix(0.72, 1, ease(op)) * mix(0.6, 1, popIn)
+        x0 = left + fig / 2 - midX * s - mr.left
+        y0 = shown.y - scroll - feetY * s - mr.top
+      }
+      el.style.transform = `translate3d(${x0.toFixed(1)}px, ${y0.toFixed(1)}px, 0) scale(${s.toFixed(4)})`
+      const vis = shown ? op * (shown.kind === 'slot' ? 1 : popIn) : 0
+      el.style.opacity = vis.toFixed(3)
+      // landed: a wave and a wink, no hop, so he settles once and stays put
+      if (shown && shown.kind === 'slot' && op > 0.9 && !landed) { landed = true; waveUntil = clock + 1.8; av.current?.mini()?.wink() }
+      if (!landing) landed = false
+      if (import.meta.env.DEV) Object.assign(window, { __compact: { shown, want, op, landing, parked, hand, popIn, strip: strip.length } })
 
       // 5) steps while the page moves, looks into the page (or at the finger), waves out of the screen
-      const riding = c < 0.5 && popIn > 0.5 && shown
-      const moving = !parked && riding && Math.abs(velocity) > 60
-      inp.walk = moving ? clamp(Math.abs(velocity) / 1400, 0.4, 1) : 0
-      inp.lean = moving ? clamp(velocity / 2600, -1, 1) * 0.3 : 0
+      const moving = !parked && vis > 0.5 && !landing && Math.abs(scrollV) > 80
+      inp.walk = moving ? clamp(Math.abs(scrollV) / 1600, 0.35, 0.8) : 0
+      inp.lean = 0
       if (moving) {
         inp.lookX = -0.35
-        inp.lookY = Math.sign(velocity) * 0.4
+        inp.lookY = Math.sign(scrollV) * 0.35
       } else if (now - pointer.t < 4000) {
         const r = el.getBoundingClientRect()
         inp.lookX = Math.tanh((pointer.x - (r.left + r.width / 2)) / (window.innerWidth * 0.3))
         inp.lookY = Math.tanh((pointer.y - (r.top + r.height * 0.35)) / (window.innerHeight * 0.4))
-      } else if (!parked) {
+      } else {
         inp.lookX = -0.45 + Math.sin(clock * 0.45) * 0.2
         inp.lookY = Math.sin(clock * 0.31) * 0.15
       }
@@ -315,7 +300,7 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
 
   if (!compact) return null
   return (
-    <div ref={box} data-rider aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[4] origin-top-left opacity-0 will-change-transform">
+    <div ref={box} data-rider aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-[4] origin-top-left opacity-0 will-change-transform">
       <MiniAvatar ref={av} width={COMPACT_W} driven />
     </div>
   )

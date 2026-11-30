@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { usePrefs } from '../lib/prefs'
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap'
+import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
 import { Rough, arrowHead } from '../lib/rough'
 import { GUTTER_L, ThreadPoint } from '../components/Thread'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 /*
-  The pinned scene: a request travels React, API, SNS and SQS, Lambda, LLM and RAG,
-  and finally the AWS bill. Each hop draws its box, lights it and swaps the story.
-  Below 1024px the story cards sit under the diagram, so the diagram shrinks until
-  the tallest card fits in the screen with it; on a screen too short for that (the
-  diagram would be under 250px wide) the scene is not pinned and the six steps
-  stack, the way they do with reduced motion, so no card is ever cut off.
+  A request travels React, API, SNS and SQS, Lambda, LLM and RAG, and finally the
+  AWS bill. It is a carousel of six steps, not a pinned scroll: the arrows, the
+  step dashes, a swipe or the arrow keys move it, and the red dot travels the
+  diagram to the step, drawing its box and swapping the story. The page keeps
+  scrolling normally past it. With reduced motion the six steps simply stack.
 */
 
 const W = 760
@@ -38,72 +38,56 @@ const CLOUD =
   'M 30 120 C -10 60, 40 0, 110 22 C 150 -18, 260 -8, 292 22 C 342 -14, 452 -8, 482 26 C 542 -8, 662 -4, 692 32 C 762 22, 792 92, 768 142 C 798 222, 790 332, 770 382 C 790 452, 740 522, 670 520 C 600 560, 420 558, 380 532 C 300 562, 140 560, 100 522 C 20 532, -22 462, 10 402 C -20 332, -10 200, 30 120 Z'
 const TO_CLOUD: [number, number][] = [[390, 378], [340, 420], [250, 440], [150, 446]]
 const STEPS = 6
+// where each step comes to rest on the scene's timeline
+const STOPS = [0.85, 1.85, 2.98, 3.85, 4.85, 6.2]
 
 export function Architecture() {
   const { t, lang } = usePrefs()
   const root = useRef<HTMLElement>(null)
+  const tlRef = useRef<gsap.core.Timeline | null>(null)
   const reduce = useReducedMotion()
-  // too short a screen for the pinned scene: the steps stack instead
-  const [stack, setStack] = useState(false)
-  const still = reduce || stack
+  const still = reduce
+  const [step, setStep] = useState(0)
+  const stepRef = useRef(0)
   const n = t.arch.nodes
 
-  // below 1024px: how wide the diagram may be so the tallest card still fits under it
+  // the cards stack on one spot, so their box is as tall as the tallest one
   useEffect(() => {
     const el = root.current
-    const stage = el?.querySelector<HTMLElement>('[data-stage]')
-    const grid = el?.querySelector<HTMLElement>('[data-grid]')
-    const header = el?.querySelector<HTMLElement>('[data-head]')
-    if (!el || !stage || !grid || !header) return
+    const box = el?.querySelector<HTMLElement>('[data-cards]')
+    if (!el || !box || still) return
     const fit = () => {
       const tallest = Math.max(...[...el.querySelectorAll<HTMLElement>('[data-card]')].map((c) => c.offsetHeight))
-      // the cards' box is as tall as the tallest card, so a long one is never centered half out of the stage
-      stage.style.setProperty('--cards-h', `${48 + tallest}px`)
-      if (reduce || window.innerWidth >= 1024) {
-        stage.style.removeProperty('--diag-w')
-        // from 1024px the cards sit beside the diagram: on a short screen (a 720px tall laptop) the scene
-        // starts up to 32px higher, still under the nav, and keeps less room at its foot; if the tallest
-        // card still would not fit, the steps stack here too
-        const room = window.innerHeight - 112 - 24 - header.offsetHeight - 16
-        const need = reduce ? 0 : Math.max(0, 48 + tallest - room + 6)
-        const lift = Math.min(32, need)
-        const trim = Math.min(16, need - lift)
-        stage.style.setProperty('--stage-pt', `${112 - lift}px`)
-        stage.style.setProperty('--stage-pb', `${24 - trim}px`)
-        setStack(need - lift - trim > 0)
-        return
-      }
-      // step counter row, and the room the cards' box keeps at least
-      const cards = Math.max(48 + tallest, window.innerWidth >= 640 ? 340 : 300)
-      // stage padding (96 top, 24 bottom), the grid's top padding and its gap
-      const diagH = window.innerHeight - 168 - header.offsetHeight - cards - 6
-      const w = Math.min(grid.clientWidth, 720, (diagH * W) / H)
-      const fits = w >= 250
-      stage.style.setProperty('--diag-w', fits ? `${Math.floor(w)}px` : 'min(100%, 720px)')
-      setStack(!fits)
+      box.style.minHeight = `${tallest}px`
     }
     fit()
     const ro = new ResizeObserver(fit)
-    ro.observe(grid)
-    window.addEventListener('resize', fit)
+    el.querySelectorAll('[data-card]').forEach((c) => ro.observe(c))
     document.fonts?.ready.then(fit).catch(() => {})
-    return () => { ro.disconnect(); window.removeEventListener('resize', fit) }
-  }, [reduce, lang])
-  // the thread and the pins measure again once the layout changes
-  useEffect(() => { ScrollTrigger.refresh() }, [stack])
+    return () => ro.disconnect()
+  }, [still, lang])
+
+  const goTo = useCallback((i: number) => {
+    const next = Math.max(0, Math.min(STEPS - 1, i))
+    const tl = tlRef.current
+    if (tl) {
+      const dist = Math.abs(STOPS[next] - tl.time())
+      tl.tweenTo(STOPS[next], { duration: Math.min(1.3, 0.35 + dist * 0.28), ease: 'power2.inOut' })
+    }
+    stepRef.current = next
+    setStep(next)
+  }, [])
+
   const labels = [n.react, n.api, n.events, n.lambda, n.ai]
 
   useGSAP(
     () => {
-      if (stack) return
+      if (still) return
       const q = gsap.utils.selector(root)
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
-        const stage = q('[data-stage]')[0] as HTMLElement
         const packet = q('[data-packet]')[0]
         const cards = q('[data-card]')
-        const dashes = q('[data-dash]')
-        const counter = q('[data-counter]')[0] as HTMLElement | undefined
 
         gsap.set(q('[data-box] path, [data-arrow] path, [data-cloud] path, [data-tocloud] path, [data-scribble] path, [data-push] path'), { drawSVG: '0%' })
         gsap.set(q('[data-poll] > g'), { scaleX: 0, transformOrigin: '0% 50%' })
@@ -115,23 +99,7 @@ export function Architecture() {
         gsap.set(cards[0], { opacity: 1, y: 0, filter: 'blur(0px)' })
         gsap.set(packet, { x: ENTRY[0][0], y: ENTRY[0][1], opacity: 0, transformOrigin: '50% 50%' })
 
-        const tl = gsap.timeline({
-          defaults: { ease: 'power2.inOut' },
-          scrollTrigger: {
-            trigger: stage,
-            start: 'top top',
-            end: () => `+=${window.innerHeight * 0.9 * STEPS}`,
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const step = Math.min(STEPS - 1, Math.floor(self.progress * STEPS * 0.999 + 0.08))
-              dashes.forEach((d, i) => d.classList.toggle('on', i <= step))
-              if (counter) counter.textContent = String(step + 1)
-            },
-          },
-        })
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } })
 
         // Step 0: the request enters React.
         tl.to(packet, { opacity: 1, duration: 0.15 }, 0)
@@ -155,12 +123,12 @@ export function Architecture() {
             .to(cards[i], { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.35 }, at + 0.3)
         }
 
-        // Step 2 extras: polling gets crossed out, one event arrives instead.
-        tl.to(q('[data-poll] > g'), { scaleX: 1, duration: 0.25, stagger: 0.05 }, 2.45)
-          .to(q('[data-poll-label]'), { opacity: 1, duration: 0.2 }, 2.45)
-          .to(q('[data-scribble] path'), { drawSVG: '100%', duration: 0.22 }, 2.75)
-          .to(q('[data-push] path'), { drawSVG: '100%', duration: 0.3 }, 2.95)
-          .to(q('[data-snote="events"]'), { opacity: 1, scale: 1, rotate: -5, duration: 0.3, ease: 'back.out(2)' }, 2.6)
+        // Step 2 extras: polling gets crossed out, one event arrives instead (done before step 3 starts).
+        tl.to(q('[data-poll] > g'), { scaleX: 1, duration: 0.22, stagger: 0.05 }, 2.4)
+          .to(q('[data-poll-label]'), { opacity: 1, duration: 0.2 }, 2.4)
+          .to(q('[data-scribble] path'), { drawSVG: '100%', duration: 0.2 }, 2.62)
+          .to(q('[data-push] path'), { drawSVG: '100%', duration: 0.26 }, 2.7)
+          .to(q('[data-snote="events"]'), { opacity: 1, scale: 1, rotate: -5, duration: 0.28, ease: 'back.out(2)' }, 2.55)
 
         // Step 5: the last hop lands on the bill, and the AWS cloud wraps everything.
         tl.to(q('[data-tocloud] path'), { drawSVG: '100%', duration: 0.45 }, 5)
@@ -170,35 +138,71 @@ export function Architecture() {
           .to(q('[data-snote="savings"]'), { opacity: 1, scale: 1, rotate: 4, duration: 0.3, ease: 'back.out(2)' }, 5.55)
           .to(cards[4], { opacity: 0, y: -26, filter: 'blur(6px)', duration: 0.3 }, 5.05)
           .to(cards[5], { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.35 }, 5.3)
-          .to({}, { duration: 0.4 }, 5.8)
+          .to({}, { duration: 0.05 }, 6.15)
 
-        // The whole board leans in a little across the scene.
-        tl.fromTo(q('[data-diagram]'), { scale: 0.94 }, { scale: 1.02, ease: 'none', duration: STEPS }, 0)
+        // The whole board leans in a little across the six steps.
+        tl.fromTo(q('[data-diagram]'), { scale: 0.94 }, { scale: 1.02, ease: 'none', duration: 6.2 }, 0)
+
+        tlRef.current = tl
+        // keep the step the visitor was on (a language switch rebuilds the scene)
+        const resume = stepRef.current
+        if (resume > 0) tl.time(STOPS[resume])
+        // the first step draws itself when the scene comes into view
+        const enter = gsap.timeline({
+          scrollTrigger: {
+            trigger: q('[data-diagram]')[0],
+            start: 'top 75%',
+            once: true,
+            onEnter: () => { if (stepRef.current === 0 && tl.time() < STOPS[0]) tl.tweenTo(STOPS[0], { duration: 0.9 }) },
+          },
+        })
+        return () => { enter.kill(); tl.kill(); tlRef.current = null }
       })
     },
-    { scope: root, dependencies: [lang, reduce, stack], revertOnUpdate: true },
+    { scope: root, dependencies: [lang, still], revertOnUpdate: true },
   )
+
+  // a horizontal swipe on the scene changes the step; vertical scrolling stays the page's
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  // touch and pen only: a mouse drag keeps selecting text, and the arrows are right there
+  const onDown = (e: React.PointerEvent) => { swipe.current = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY } }
+  const onUp = (e: React.PointerEvent) => {
+    const s = swipe.current
+    swipe.current = null
+    if (!s) return
+    const dx = e.clientX - s.x
+    const dy = e.clientY - s.y
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) goTo(stepRef.current + (dx < 0 ? 1 : -1))
+  }
 
   const cardBase = still ? 'relative' : 'absolute inset-x-0 top-0'
 
   return (
-    <section id="arquitectura" ref={root} tabIndex={-1} className="relative z-[2] pt-24 outline-none sm:pt-32">
-      {/* The thread arrives at the scene's corner and hands over to the red dot inside it. */}
-      <div className="mx-auto h-px max-w-[1200px] px-5 sm:px-8">
-        <div className="relative h-px">
-          <ThreadPoint className={`${GUTTER_L} top-0`} />
-          <ThreadPoint gap={!still} className={`${GUTTER_L} top-10`} />
-        </div>
-      </div>
+    <section id="arquitectura" ref={root} tabIndex={-1} className="relative z-[2] pt-28 outline-none sm:pt-40">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <header data-head className="relative">
+          <ThreadPoint className={`${GUTTER_L} top-3`} />
+          <h2 className="max-w-[20ch] text-[clamp(2.25rem,4.4vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.04em]">{t.arch.title}</h2>
+          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-[var(--ink-2)]">{t.arch.lead}</p>
+        </header>
 
-      <div data-stage className={`relative ${still ? 'py-10' : 'h-[100dvh]'} overflow-hidden`}>
-        <div className={`mx-auto flex max-w-[1200px] flex-col px-5 sm:px-8 ${still ? '' : 'h-full pb-6 pt-24 lg:pb-[var(--stage-pb,1.5rem)] lg:pt-[var(--stage-pt,7rem)]'}`}>
-          <header data-head className="shrink-0">
-            <h2 className="max-w-[20ch] text-[clamp(2.25rem,4.4vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.04em]">{t.arch.title}</h2>
-            <p className="mt-3 hidden max-w-[60ch] text-lg leading-relaxed text-[var(--ink-2)] sm:block">{t.arch.lead}</p>
-          </header>
-        <div data-grid className="grid min-h-0 flex-1 grid-rows-[auto_1fr] items-center gap-6 pt-6 lg:grid-cols-[1.3fr_0.7fr] lg:grid-rows-1 lg:gap-12 lg:pt-4">
-          <div data-diagram className="relative mx-auto w-[var(--diag-w,min(100%,720px,calc((100dvh-330px)*760/560)))] origin-center" style={{ containerType: 'inline-size', aspectRatio: `${W} / ${H}` }}>
+        <div
+          data-stage
+          role={still ? undefined : 'region'}
+          aria-roledescription={still ? undefined : 'carousel'}
+          aria-label={t.arch.title}
+          onKeyDown={(e) => {
+            if (still) return
+            if (e.key === 'ArrowRight') { e.preventDefault(); goTo(stepRef.current + 1) }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(stepRef.current - 1) }
+          }}
+          onPointerDown={still ? undefined : onDown}
+          onPointerUp={still ? undefined : onUp}
+          onPointerCancel={() => { swipe.current = null }}
+          className="relative mt-10 grid items-center gap-8 [touch-action:pan-y] lg:mt-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12"
+        >
+          <ThreadPoint className={`${GUTTER_L} top-[30%]`} />
+          <div data-diagram className="relative mx-auto w-full max-w-[720px] origin-center" style={{ containerType: 'inline-size', aspectRatio: `${W} / ${H}` }}>
             <svg viewBox={`0 0 ${W} ${H}`} className="marker absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
               <g data-cloud className="text-[var(--red)]">
                 <Rough shape={{ kind: 'path', d: CLOUD }} options={{ strokeWidth: 2.2, roughness: 1.6, seed: 41 }} />
@@ -236,10 +240,12 @@ export function Architecture() {
               <g data-tocloud className="text-[var(--red)]">
                 <Rough shape={{ kind: 'curve', points: TO_CLOUD }} options={{ strokeWidth: 2.4, roughness: 1, seed: 71 }} />
               </g>
-              <g data-packet className="text-[var(--red)]">
-                <circle r="15" fill="currentColor" opacity="0.15" />
-                <circle r="8" fill="currentColor" />
-              </g>
+              {!still && (
+                <g data-packet className="text-[var(--red)]">
+                  <circle r="15" fill="currentColor" opacity="0.15" />
+                  <circle r="8" fill="currentColor" />
+                </g>
+              )}
             </svg>
 
             {BOXES.map((b, i) => (
@@ -264,22 +270,38 @@ export function Architecture() {
             </div>
           </div>
 
-          <div className={`relative self-start lg:self-center ${still ? '' : 'min-h-[max(300px,var(--cards-h,0px))] sm:min-h-[max(340px,var(--cards-h,0px))]'}`} aria-live="polite">
+          <div className="relative self-start lg:self-center">
             {!still && (
-              <div className="mb-5 flex items-center gap-3" aria-hidden="true">
-                <span className="hand text-lg font-bold text-[var(--red)] marker">
-                  {t.arch.stepLabel} <span data-counter>1</span> {t.arch.of} {STEPS}
+              <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <span className="hand marker text-lg font-bold text-[var(--red)]" aria-live="polite">
+                  {t.arch.stepLabel} {step + 1} {t.arch.of} {STEPS}
                 </span>
-                <span className="flex gap-1.5">
+                <ol className="flex gap-1">
                   {Array.from({ length: STEPS }, (_, i) => (
-                    <i key={i} data-dash className="block h-1 w-6 rounded-full bg-[color-mix(in_srgb,var(--ink)_15%,transparent)] transition-colors duration-300 [&.on]:bg-[var(--red)]" />
+                    <li key={i}>
+                      <button
+                        type="button"
+                        onClick={() => goTo(i)}
+                        aria-label={`${t.arch.goToStep} ${i + 1}`}
+                        aria-current={i === step ? 'step' : undefined}
+                        className="group grid h-8 w-7 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--blue)]"
+                      >
+                        <i className={`block h-1 w-6 rounded-full transition-colors duration-300 ${i <= step ? 'bg-[var(--red)]' : 'bg-[color-mix(in_srgb,var(--ink)_15%,transparent)] group-hover:bg-[color-mix(in_srgb,var(--ink)_35%,transparent)]'}`} />
+                      </button>
+                    </li>
                   ))}
-                </span>
+                </ol>
               </div>
             )}
-            <div className={`relative ${still ? 'grid gap-10' : ''}`}>
+            <div data-cards className={`relative ${still ? 'grid gap-10' : ''}`}>
               {t.arch.steps.map((s, i) => (
-                <article key={i} data-card className={cardBase}>
+                <article
+                  key={i}
+                  data-card
+                  aria-hidden={!still && i !== step ? true : undefined}
+                  aria-roledescription={still ? undefined : 'slide'}
+                  className={`${cardBase} ${!still && i !== step ? 'pointer-events-none' : ''}`}
+                >
                   <h3 className="text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">{s.title}</h3>
                   <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[var(--ink-2)] sm:text-lg">{s.body}</p>
                   {i === 2 && <PollingSketch label={n.polling} />}
@@ -289,13 +311,18 @@ export function Architecture() {
                 </article>
               ))}
             </div>
+            {!still && (
+              <div className="mt-7 flex items-center gap-3">
+                <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} aria-label={t.arch.prevStep} className="press ring-btn disabled:opacity-30">
+                  <CaretLeft size={20} weight="bold" aria-hidden="true" />
+                </button>
+                <button type="button" onClick={() => goTo(step + 1)} disabled={step === STEPS - 1} aria-label={t.arch.nextStep} className="press ring-btn disabled:opacity-30">
+                  <CaretRight size={20} weight="bold" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
-        </div>
-        </div>
-      </div>
-      <div className="mx-auto h-px max-w-[1200px] px-5 sm:px-8">
-        <div className="relative h-px">
-          <ThreadPoint className={`${GUTTER_L} top-0`} />
+          <ThreadPoint className={`${GUTTER_L} top-[100%]`} />
         </div>
       </div>
     </section>

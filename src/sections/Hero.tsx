@@ -69,11 +69,12 @@ export function Hero() {
       </div>
       <div className="relative mx-auto flex min-h-[100dvh] max-w-[1280px] flex-col items-center px-5 pt-24 sm:px-8 lg:pt-[12vh]">
         <h1 className="relative z-[1] text-center font-extrabold tracking-[-0.055em] text-[var(--ink)]">
-          <span data-name data-line="1" className="block text-[clamp(4rem,14.2vw,12.5rem)] leading-[0.84]">Kevin</span>
-          <span data-name data-line="2" className="relative block text-[clamp(4rem,14.2vw,12.5rem)] leading-[0.84]">
+          {/* two lines on phones and tablets; one line from 1024px, above his head, so the whole name reads */}
+          <span data-name data-line="1" className="block text-[clamp(4rem,14.2vw,12.5rem)] leading-[0.84] lg:inline-block lg:text-[min(8.2vw,13vh)] lg:leading-[1]">Kevin</span>
+          <span data-name data-line="2" className="relative block text-[clamp(4rem,14.2vw,12.5rem)] leading-[0.84] lg:ml-[0.26em] lg:inline-block lg:text-[min(8.2vw,13vh)] lg:leading-[1]">
             Trujillo
           </span>
-          <span className="pointer-events-none absolute -bottom-[0.32em] left-[6%] right-[2%] block h-[0.5em] text-[clamp(4rem,14.2vw,12.5rem)]">
+          <span className="pointer-events-none absolute -bottom-[0.32em] left-[6%] right-[2%] block h-[0.5em] text-[clamp(4rem,14.2vw,12.5rem)] lg:-bottom-[0.24em] lg:text-[min(8.2vw,13vh)]">
             <svg data-underline aria-hidden="true" viewBox="0 0 460 26" preserveAspectRatio="none" className="marker absolute left-0 top-0 h-[0.16em] w-full overflow-visible text-[var(--red)]">
               <Rough shape={{ kind: 'curve', points: [[2, 14], [120, 22], [260, 8], [456, 15]] }} options={{ strokeWidth: 3.4, roughness: 1.1, seed: 21 }} />
             </svg>
@@ -83,9 +84,9 @@ export function Hero() {
 
         {/* phones and tablets: he stands right under his name, the top of his hair just under the red underline,
             so the whole name reads (0.022 of his width is his hair, the baseline sits 0.088 of the name size
-            above the line's bottom), and the copy follows under him; from 1024px he stands in front of the
-            name, the head over the second line */}
-        <div data-avatar className="relative z-[2] mt-[calc(-0.028*clamp(4rem,14.2vw,12.5rem)_-_0.022*min(80vw,420px))] w-[min(80vw,420px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px)] lg:-translate-x-1/2">
+            above the line's bottom), and the copy follows under him; from 1024px the name is one line and
+            he stands under it, no taller than leaves the top of his hair below the name */}
+        <div data-avatar className="relative z-[2] mt-[calc(-0.028*clamp(4rem,14.2vw,12.5rem)_-_0.022*min(80vw,420px))] w-[min(80vw,420px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(42vw,calc(74vh*0.878),580px,calc((87vh_-_1.04*min(8.2vw,13vh))/1.117))] lg:-translate-x-1/2">
           <div data-avatar-rise>
             <div data-avatar-inner className="avatar-fade will-change-transform">
               <HeroAvatar label={t.hero.avatarAlt} />
