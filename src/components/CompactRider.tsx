@@ -91,6 +91,12 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
       dirty = false
     }
     const mo = new MutationObserver(() => { dirty = true })
+    // the spots beside the titles are measured again once the web fonts arrive (the fallback font is narrower,
+    // so a spot measured before would sit too close to the text) and after every layout refresh
+    const remeasure = () => { cache.clear(); dirty = true }
+    document.fonts?.ready.then(remeasure).catch(() => {})
+    document.fonts?.addEventListener?.('loadingdone', remeasure)
+    ScrollTrigger.addEventListener('refresh', remeasure)
     mo.observe(main, { childList: true, subtree: true, characterData: true })
     const pick = () => {
       const vh = window.innerHeight
@@ -148,18 +154,13 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
     const smooth = (v: number) => v * v * (3 - 2 * v)
     // Where he stands: beside a title, to the right of one of its first lines, standing on it, held to
     // the title (so he scrolls with it, as if stuck to the board next to it, and stays with it in a
-    // pinned scene). He changes title only once his spot is off the screen: an unseen jump to the next
-    // title, or a short walk when that title is already in view. At the end he walks to the board's corner.
+    // pinned scene); his walk in and out is tied to the scroll (below). The board's corner is the last spot.
     // 'out': just past the right edge on his row, where he waits when a title has no room left for him
     type Spot = { sel: string; el: Element; w: number; dx: number; dy: number } | { sel: 'slot' } | { sel: 'out'; y: number }
     let spot: Spot | null = null
-    // where he is drawn, in page coordinates (figure's left edge, feet), and a walk from one spot to the next
+    // where he is drawn, in page coordinates (figure's left edge, feet)
     let px = NaN
     let py = NaN
-    // a walk: out to the right edge on his row, unseen down or up to the new row, in to the new spot
-    // (a walk along the same row goes straight); from off screen he only walks in
-    let glide: { x: number; y: number; t: number; via: boolean; inOnly: boolean } | null = null
-    let landing = false
     let hand = handTarget()
     let handV = 0
     let wasSmall = hand > 0.95
@@ -263,65 +264,51 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
       // the bottom edge until 65% of the screen) he walks in from the right edge to it; scrolling up plays it back.
       // When the next title comes up while the last spot is still on screen, the same stretch is split: out of
       // the old spot to the right first, then in at the new one. All on the scroll, so nothing pops.
+      // The board's corner under the buttons is the last spot, walked into the same way; the page ends soon after
+      // it, so that walk finishes by the corner's height at the very end of the page.
+      const cs = slot.getBoundingClientRect()
+      const ss = cs.width / size.w
+      const maxScroll = document.documentElement.scrollHeight - vh
       const driven = () => {
-        const list = TITLES.map((sel) => cache.get(sel)).filter((c): c is CacheEntry => !!c && !!c.sp)
+        const list: { x: number; y: number; finish: number; corner: boolean }[] = TITLES.map((sel) => cache.get(sel)).filter((c): c is CacheEntry => !!c && !!c.sp)
           .map((c) => {
             const r = c.el.getBoundingClientRect()
             const target = r.left + c.sp!.dx
             c.xs = Number.isFinite(c.xs) ? c.xs + (target - c.xs) * Math.min(1, dt * 7) : target // a new project name: he walks along
-            return { x: c.xs, y: r.top + c.sp!.dy }
+            return { x: c.xs, y: r.top + c.sp!.dy, finish: vh * 0.65, corner: false }
           })
-          .sort((a, b) => a.y - b.y)
-        const enter = (y: number) => clamp((vh + figH - y) / (vh * 0.35 + figH))
+        if (cs.width) {
+          const y = cs.top + feetY * ss
+          // where the corner's feet sit on screen at the end of the page
+          const atEnd = y - (maxScroll - scroll)
+          list.push({ x: cs.left + size.pad * ss, y, finish: Math.min(vh * 0.92, Math.max(vh * 0.65, atEnd + 4)), corner: true })
+        }
+        list.sort((a, b) => a.y - b.y)
+        const enter = (i: number) => clamp((vh + figH - list[i].y) / Math.max(40, vh + figH - list[i].finish))
         let k = -1
-        for (let i = 0; i < list.length; i++) if (enter(list[i].y) > 0) k = i
-        if (k < 0) return list.length ? { x: out, y: list[0].y + scroll, phase: 'waiting' } : null
+        for (let i = 0; i < list.length; i++) if (enter(i) > 0) k = i
+        if (k < 0) return list.length ? { x: out, y: list[0].y + scroll, phase: 'waiting', corner: false } : null
         const n = list[k]
         const p = k > 0 ? list[k - 1] : null
-        const e = enter(n.y)
+        const e = enter(k)
         const split = !!p && n.y - p.y < vh + figH
-        if (split && e < 0.5) return { x: mix(p!.x, out, ease(e / 0.5)), y: p!.y + scroll, phase: 'leaving' }
-        if (split) return { x: mix(out, n.x, ease((e - 0.5) / 0.5)), y: n.y + scroll, phase: e < 1 ? 'entering' : 'beside' }
-        return { x: mix(out, n.x, ease(e)), y: n.y + scroll, phase: e < 1 ? 'entering' : 'beside' }
+        if (split && e < 0.5) return { x: mix(p!.x, out, ease(e / 0.5)), y: p!.y + scroll, phase: 'leaving', corner: p!.corner }
+        const at = split ? (e - 0.5) / 0.5 : e
+        return { x: mix(out, n.x, ease(at)), y: n.y + scroll, phase: e < 1 ? 'entering' : n.corner ? 'corner' : 'beside', corner: n.corner }
       }
-
-      // 3) the board's corner at the end: a short walk there and back (out by the right edge, in along the new row)
-      const cs = slot.getBoundingClientRect()
-      const ss = cs.width / size.w
-      const rest = document.documentElement.scrollHeight - vh - scroll
-      const wasLanding = landing
-      if (!landing && (cs.top < vh * 0.82 || rest < 40)) landing = true
-      if (landing && cs.top > vh * 0.97 && rest > 80) landing = false
-      const target = landing ? { x: cs.left + size.pad * ss, y: cs.top + feetY * ss + scroll, phase: 'corner' } : driven()
-      if (landing !== wasLanding && Number.isFinite(px) && target) {
-        const seen = py - scroll > 0 && py - scroll - figH < vh && px < vw
-        glide = seen ? { x: px, y: py, t: 0, via: Math.abs(target.y - py) > 24, inOnly: false } : null
-      }
-      spot = landing ? { sel: 'slot' } : target ? spot && 'el' in spot ? spot : ({ sel: 'out', y: target.y } as Spot) : null
+      const target = driven()
+      spot = target ? (target.corner ? { sel: 'slot' } : spot && 'el' in spot ? spot : ({ sel: 'out', y: target.y } as Spot)) : null
 
       // 4) draw him there
       const mr = main.getBoundingClientRect()
       let s = sc
       if (target) {
-        let x = target.x
-        let y = target.y
-        if (glide) {
-          glide.t = Math.min(1, glide.t + dt / (glide.via ? 1.1 : 0.45))
-          if (glide.via) {
-            if (glide.t < 0.5) {
-              x = mix(glide.x, out, ease(glide.t / 0.5))
-              y = glide.y
-            } else x = mix(out, x, ease((glide.t - 0.5) / 0.5))
-          } else {
-            x = mix(glide.x, x, ease(glide.t))
-            y = mix(glide.y, y, ease(glide.t))
-          }
-          if (glide.t >= 1) glide = null
-        }
+        const x = target.x
+        const y = target.y
         walkV = Number.isFinite(px) ? Math.abs(x - px) / dt : 0
         px = x
         py = y
-        s = (landing && !glide ? ss : sc) * mix(0.6, 1, popIn)
+        s = (target.corner ? ss : sc) * mix(0.6, 1, popIn)
       }
       if (Number.isFinite(px)) {
         const x0 = px + fig / 2 - midX * s - mr.left
@@ -332,9 +319,9 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
       const vis = target && Number.isFinite(px) ? popIn : 0
       el.style.opacity = vis.toFixed(3)
       // landed: a wave and a wink, no hop, so he settles once and stays put
-      if (landing && !glide && !landed) { landed = true; waveUntil = clock + 1.8; av.current?.mini()?.wink() }
-      if (!landing) landed = false
-      if (import.meta.env.DEV) Object.assign(window, { __compact: { spot: spot && spot.sel, glide: !!glide, landing, parked, hand, popIn, px, py, walkV, phase: target ? (glide ? 'walk' : target.phase) : '' } })
+      if (target?.phase === 'corner' && !landed) { landed = true; waveUntil = clock + 1.8; av.current?.mini()?.wink() }
+      if (!target?.corner) landed = false
+      if (import.meta.env.DEV) Object.assign(window, { __compact: { spot: spot && spot.sel, parked, hand, popIn, px, py, walkV, phase: target ? target.phase : '' } })
 
       // 5) steps while the page moves, looks into the page (or at the finger), waves out of the screen
       // he walks while he moves across the board (in, out, along); stuck beside his title he stands
@@ -362,6 +349,8 @@ export function CompactRider({ scope }: { scope: React.RefObject<HTMLElement | n
       gsap.ticker.remove(tick)
       window.removeEventListener('resize', onResize)
       mo.disconnect()
+      document.fonts?.removeEventListener?.('loadingdone', remeasure)
+      ScrollTrigger.removeEventListener('refresh', remeasure)
       triggers.forEach((t) => t.kill())
       bigInner.style.transform = ''
       bigInner.style.opacity = ''
