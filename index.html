@@ -13,11 +13,21 @@
     <link rel="preload" as="image" href="/avatar/hero-body@2x.webp" fetchpriority="high" media="(min-width: 1024px) and (min-resolution: 1.5dppx), (min-width: 1024px) and (-webkit-min-device-pixel-ratio: 1.5)" />
     <link rel="preload" as="image" href="/avatar/hero-head-c.webp" fetchpriority="high" media="(max-width: 1023.98px), (max-resolution: 1.49dppx)" />
     <link rel="preload" as="image" href="/avatar/hero-body.webp" fetchpriority="high" media="(max-width: 1023.98px), (max-resolution: 1.49dppx)" />
+    <!-- link previews: the image is the live hero at 1200x630 (no nav or buttons). Previews need a full
+         address, and the ?v= makes apps that cached the old picture fetch it again; raise it on each new image -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kevin Trujillo" />
+    <meta property="og:url" content="https://kentruri-portfolio.vercel.app/" />
+    <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content="Kevin Trujillo | Senior Full Stack Developer y Technical Lead" />
     <meta property="og:description" content="React, Laravel, Django, AWS serverless e IA. Technical Lead en remoto desde Cali, Colombia." />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content="https://kentruri-portfolio.vercel.app/og-image.jpg?v=2" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kevin Trujillo en versión ilustrada, saludando bajo su nombre subrayado en rojo" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://kentruri-portfolio.vercel.app/og-image.jpg?v=2" />
     <script>
       // Paint the right board before React loads, so there is no flash.
       try {
